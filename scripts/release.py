@@ -112,11 +112,11 @@ ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 # notice review. The inventory digest is filled from the reviewed canonical
 # document; keeping it in executable verifier code makes self-consistent
 # archive/manifest/SBOM/checksum forgery fail closed.
-EXPECTED_DEPENDENCY_INVENTORY_SHA256 = "48ed1cdd3023bdb9781e7ffe9d987fb9425cc23e2dea053e2da5e8d461e588de"
-EXPECTED_THIRD_PARTY_NOTICES_SHA256 = "b90c38b4cce60c06c0090be31ee721d3482640923d9ff6f3c711c047317746d0"
-EXPECTED_EXTERNAL_RUNTIME_DEPENDENCIES_SHA256 = "c5962746f3a49570c810525c5a8557a3884e64e3b764476ff18cb65741853bc2"
-INVENTORY_RESOLVED_AT = "2026-07-11T00:00:00Z"
-INVENTORY_SOURCE_DATE_EPOCH = 1783728000
+EXPECTED_DEPENDENCY_INVENTORY_SHA256 = "51e78458a6bb834220955039a697a0eee5971a333723e8ac677f5482906d752f"
+EXPECTED_THIRD_PARTY_NOTICES_SHA256 = "f79cb4e5b807b0d1b66e37b7c9796275583f3de41e27a52fd0e07db9ca6c5976"
+EXPECTED_EXTERNAL_RUNTIME_DEPENDENCIES_SHA256 = "b806fbc8e0e198746896999b1a13b04bb609853cb3d898fab46210b10dbf0604"
+INVENTORY_RESOLVED_AT = "2026-12-07T00:15:05Z"
+INVENTORY_SOURCE_DATE_EPOCH = 1796602505
 INVENTORY_PYTHON_REQUIRES = ">=3.11,<3.13"
 INVENTORY_POLICY = (
     "One exact lowest-common version set with target-specific wheel hashes for "
@@ -887,11 +887,17 @@ def _load_external_runtime_dependencies(root: Path) -> dict[str, object]:
         raise ReleaseError("external runtime dependency manifest identity mismatch")
     sources = document["sources"]
     dependencies = document["dependencies"]
-    expected_source_ids = {"playwright-python-intro", "playwright-browsers", "playwright-ci", "weasyprint-69-install", "cyclonedx-1.5-json"}
-    if not isinstance(sources, list) or {item.get("id") for item in sources if isinstance(item, dict)} != expected_source_ids or len(sources) != len(expected_source_ids):
+    expected_source_dates = {
+        "playwright-python-intro": "2026-07-11",
+        "playwright-browsers": "2026-07-11",
+        "playwright-ci": "2026-07-11",
+        "weasyprint-70-install": "2026-12-07",
+        "cyclonedx-1.5-json": "2026-07-11",
+    }
+    if not isinstance(sources, list) or {item.get("id") for item in sources if isinstance(item, dict)} != set(expected_source_dates) or len(sources) != len(expected_source_dates):
         raise ReleaseError("external runtime dependency source coverage mismatch")
     for source in sources:
-        if set(source) != {"id", "url", "publisher", "accessed_at"} or not str(source["url"]).startswith("https://") or source["accessed_at"] != "2026-07-11" or not source["publisher"]:
+        if set(source) != {"id", "url", "publisher", "accessed_at"} or not str(source["url"]).startswith("https://") or source["accessed_at"] != expected_source_dates[source["id"]] or not source["publisher"]:
             raise ReleaseError("external runtime dependency source metadata mismatch")
     if not isinstance(dependencies, list) or {item.get("id") for item in dependencies if isinstance(item, dict)} != {"playwright-browser-payload", "weasyprint-native-libraries"} or len(dependencies) != 2:
         raise ReleaseError("external runtime dependency coverage mismatch")
@@ -899,7 +905,7 @@ def _load_external_runtime_dependencies(root: Path) -> dict[str, object]:
         if dependency.get("included_in_python_lock") is not False or dependency.get("included_in_python_sbom") is not False or dependency.get("cross_platform_feature_attestation") != "not-claimed":
             raise ReleaseError("external runtime dependency boundary mismatch")
         source_ids = dependency.get("source_ids")
-        if not isinstance(source_ids, list) or not source_ids or not set(source_ids).issubset(expected_source_ids):
+        if not isinstance(source_ids, list) or not source_ids or not set(source_ids).issubset(expected_source_dates):
             raise ReleaseError("external runtime dependency source binding mismatch")
     return document
 

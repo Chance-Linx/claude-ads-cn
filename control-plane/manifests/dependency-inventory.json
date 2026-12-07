@@ -6,23 +6,23 @@
       "documents": [
         {
           "artifact_sha256s": [
-            "072e7624b1fc4d601036ab3f4f27942ef772887e876beff0301d261210bca97f",
-            "15b33fe93cedc4caaff8a0bd1eb7e3dab1c61bb22a0bf5bdfdfd97cd7da79744",
-            "35d382625778834a7f3061b15423919aa03e4f5da34ac8e02c074e4b75ab4f84",
-            "40d918bce2b427a0c4ba189df7a006ac0c7277c180aee4617d99e9ccaaf59e6a",
-            "7a61c06b334bd99bc5ae84f1eeb36bfe01400264b3c352f968c6e30a10f9d08b",
-            "898be2be399c221d2671d29eed26b6b2713a02c2119168ed914e7d00ceadb56f"
+            "3975fb11f63e212b87a087e4a910187b522c6969a4989ca362d6f85f9dc36acd",
+            "4b9dd0173ca5e01d1eb307d3c184fe8c09bdc168ede560889b1018d216d38c61",
+            "59ec359a56f44277ad424fb4b7cf1a0ae2fd855b35ba8f15dcfbcabb3fb51aeb",
+            "6b3c3d5794212a54434b4856f808f7bdf7ad48eacadaadb5b2346fc9a639365a",
+            "970a3dbce807a3f5c2b8232036052bade01e4bc92ade37d73ea3750418307fa1",
+            "de499e2492c8106a5e163d3cf5b6726e2797f9234cfbc6055fbb5f9d8f198f39"
           ],
-          "path": "brotli-1.2.0.dist-info/licenses/LICENSE",
+          "path": "brotli-1.2.1.dist-info/licenses/LICENSE",
           "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
           "text": "Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n"
         },
         {
           "artifact_sha256s": [
-            "022426c9e99fd65d9475dce5c195526f04bb8be8907607e27e747893f6ee3e24",
-            "b35c13ce241abdd44cb8ca70683f20c0c079728a36a996297adb5334adfc1c44"
+            "7248c282d7d6aef4ae89363da5fc3df7b9250eb04b252622955296eb5d0ea82f",
+            "f5342b8256476554b4045db8b7bf4dc4044d0405485f220f0cd80764bc0d7faf"
           ],
-          "path": "brotli-1.2.0.dist-info/licenses/LICENSE",
+          "path": "brotli-1.2.1.dist-info/licenses/LICENSE",
           "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248",
           "text": "Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in\r\nall copies or substantial portions of the Software.\r\n\r\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\r\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\r\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE\r\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\r\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\r\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\r\nTHE SOFTWARE.\r\n"
         }
@@ -36,9 +36,9 @@
       "documents": [
         {
           "artifact_sha256s": [
-            "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db"
+            "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b"
           ],
-          "path": "certifi-2026.6.17.dist-info/licenses/LICENSE",
+          "path": "certifi-2026.10.19.dist-info/licenses/LICENSE",
           "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
           "text": "This package contains a modified version of ca-bundle.crt:\n\nca-bundle.crt -- Bundle of CA Root Certificates\n\nThis is a bundle of X.509 certificates of public Certificate Authorities\n(CA). These were automatically extracted from Mozilla's root certificates\nfile (certdata.txt).  This file can be found in the mozilla source tree:\nhttps://hg.mozilla.org/mozilla-central/file/tip/security/nss/lib/ckfw/builtins/certdata.txt\nIt contains the certificates in PEM format and therefore\ncan be directly used with curl / libcurl / php_curl, or with\nan Apache+mod_ssl webserver for SSL client authentication.\nJust configure this file as the SSLCACertificateFile.#\n\n***** BEGIN LICENSE BLOCK *****\nThis Source Code Form is subject to the terms of the Mozilla Public License,\nv. 2.0. If a copy of the MPL was not distributed with this file, You can obtain\none at http://mozilla.org/MPL/2.0/.\n\n***** END LICENSE BLOCK *****\n@(#) $RCSfile: certdata.txt,v $ $Revision: 1.80 $ $Date: 2011/11/03 15:11:58 $\n"
         }
@@ -1027,9 +1027,9 @@
       "documents": [
         {
           "artifact_sha256s": [
-            "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897"
+            "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
           ],
-          "path": "urllib3-2.7.0.dist-info/licenses/LICENSE.txt",
+          "path": "urllib3-2.8.0.dist-info/licenses/LICENSE.txt",
           "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
           "text": "MIT License\n\nCopyright (c) 2008-2020 Andrey Petrov and contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         }
@@ -1043,9 +1043,9 @@
       "documents": [
         {
           "artifact_sha256s": [
-            "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6"
+            "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe"
           ],
-          "path": "weasyprint-69.0.dist-info/licenses/LICENSE",
+          "path": "weasyprint-70.0.dist-info/licenses/LICENSE",
           "sha256": "bfd14eccfa6100575460e685556b183399d4bd335904e3c9521b0116d21c54da",
           "text": "BSD 3-Clause License\n\nCopyright (c) 2011-2021, Simon Sapin and contributors.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
         }
@@ -1095,12 +1095,12 @@
       ],
       "license_expression": "MIT",
       "license_provenance": {
-        "evidence_sha256": "fff7b315334c40e145ed39acf6fa025c315f2a18a023e64b39efbd4c5a4efbd8",
+        "evidence_sha256": "071eef60a33f047afa95df6967d737304dc90dbc143525ffd9fa7c3cbcbdce2c",
         "kind": "publisher-metadata-review",
-        "metadata_url": "https://pypi.org/pypi/brotli/1.2.0/json"
+        "metadata_url": "https://pypi.org/pypi/brotli/1.2.1/json"
       },
       "name": "brotli",
-      "purl": "pkg:pypi/brotli@1.2.0",
+      "purl": "pkg:pypi/brotli@1.2.1",
       "target_occurrences": [
         "runtime-linux-cp311",
         "runtime-linux-cp312",
@@ -1111,7 +1111,7 @@
         "runtime-windows-cp311",
         "runtime-windows-cp312"
       ],
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "bundled_notice_ids": [
@@ -1119,12 +1119,12 @@
       ],
       "license_expression": "MPL-2.0",
       "license_provenance": {
-        "evidence_sha256": "d962a11ce716f8f838d044221bc8c1b259dd5e867d7f797057cd376ed6c5fee2",
+        "evidence_sha256": "0434848bfeb3783933ef61b1b3ddf68288bca73cf700a0a7f64fe5d512abfc28",
         "kind": "publisher-metadata-review",
-        "metadata_url": "https://pypi.org/pypi/certifi/2026.6.17/json"
+        "metadata_url": "https://pypi.org/pypi/certifi/2026.10.19/json"
       },
       "name": "certifi",
-      "purl": "pkg:pypi/certifi@2026.6.17",
+      "purl": "pkg:pypi/certifi@2026.10.19",
       "target_occurrences": [
         "runtime-linux-cp311",
         "runtime-linux-cp312",
@@ -1135,7 +1135,7 @@
         "runtime-windows-cp311",
         "runtime-windows-cp312"
       ],
-      "version": "2026.6.17"
+      "version": "2026.10.19"
     },
     {
       "bundled_notice_ids": [
@@ -1961,12 +1961,12 @@
       ],
       "license_expression": "MIT",
       "license_provenance": {
-        "evidence_sha256": "a0375620087b0c3b6c4b6b1f6a694537acaac10bfb0e8ac856078648ffed4199",
+        "evidence_sha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f",
         "kind": "publisher-metadata-review",
-        "metadata_url": "https://pypi.org/pypi/urllib3/2.7.0/json"
+        "metadata_url": "https://pypi.org/pypi/urllib3/2.8.0/json"
       },
       "name": "urllib3",
-      "purl": "pkg:pypi/urllib3@2.7.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
       "target_occurrences": [
         "runtime-linux-cp311",
         "runtime-linux-cp312",
@@ -1977,7 +1977,7 @@
         "runtime-windows-cp311",
         "runtime-windows-cp312"
       ],
-      "version": "2.7.0"
+      "version": "2.8.0"
     },
     {
       "bundled_notice_ids": [
@@ -1985,12 +1985,12 @@
       ],
       "license_expression": "BSD-3-Clause",
       "license_provenance": {
-        "evidence_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+        "evidence_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
         "kind": "publisher-metadata-review",
-        "metadata_url": "https://pypi.org/pypi/weasyprint/69.0/json"
+        "metadata_url": "https://pypi.org/pypi/weasyprint/70.0/json"
       },
       "name": "weasyprint",
-      "purl": "pkg:pypi/weasyprint@69.0",
+      "purl": "pkg:pypi/weasyprint@70.0",
       "target_occurrences": [
         "runtime-linux-cp311",
         "runtime-linux-cp312",
@@ -2001,7 +2001,7 @@
         "runtime-windows-cp311",
         "runtime-windows-cp312"
       ],
-      "version": "69.0"
+      "version": "70.0"
     },
     {
       "bundled_notice_ids": [
@@ -2408,7 +2408,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "Pillow>=9.1.0",
       "specifier": ">=9.1.0",
       "to": "pillow"
@@ -2418,7 +2418,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "Pyphen>=0.9.1",
       "specifier": ">=0.9.1",
       "to": "pyphen"
@@ -2428,7 +2428,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "cffi>=0.6",
       "specifier": ">=0.6",
       "to": "cffi"
@@ -2438,7 +2438,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "cssselect2>=0.8.0",
       "specifier": ">=0.8.0",
       "to": "cssselect2"
@@ -2450,7 +2450,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "fonttools[woff]>=4.59.2",
       "specifier": ">=4.59.2",
       "to": "fonttools"
@@ -2460,7 +2460,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "pydyf>=0.11.0",
       "specifier": ">=0.11.0",
       "to": "pydyf"
@@ -2470,7 +2470,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "tinycss2>=1.5.0",
       "specifier": ">=1.5.0",
       "to": "tinycss2"
@@ -2480,7 +2480,7 @@
       "from": "weasyprint",
       "marker": null,
       "profile": "runtime",
-      "publisher_metadata_sha256": "fbfdc287fd6bae151c627e32efa994a2a33cad821474cc5542c539cc683a0b69",
+      "publisher_metadata_sha256": "5933657bdfcf2e349e1a352af7f4fb266913024960489b3120a40f396b9c391f",
       "requirement": "tinyhtml5>=2.0.0b1",
       "specifier": ">=2.0.0b1",
       "to": "tinyhtml5"
@@ -2544,19 +2544,19 @@
     {
       "name": "urllib3",
       "profile": "runtime",
-      "requirement": "urllib3>=2.6.3,<3.0.0",
+      "requirement": "urllib3>=2.8.0,<3.0.0",
       "source": "requirements.txt"
     },
     {
       "name": "weasyprint",
       "profile": "runtime",
-      "requirement": "weasyprint>=69.0,<70.0",
+      "requirement": "weasyprint>=70.0,<71.0",
       "source": "requirements.txt"
     },
     {
       "name": "weasyprint",
       "profile": "runtime",
-      "requirement": "weasyprint>=69.0,<70.0",
+      "requirement": "weasyprint>=70.0,<71.0",
       "source": "pyproject.toml#project.optional-dependencies.pdf"
     }
   ],
@@ -2564,7 +2564,7 @@
   "manifests": [
     {
       "path": "pyproject.toml",
-      "sha256": "80bd12414a83c3df78c541024e744b5ab3bcff65c3831fd0e7087eef16514d23"
+      "sha256": "82c5c9014e38676ab6237741cd0938727bcf1b68080f91c496eddcebb8254176"
     },
     {
       "path": "requirements-dev.lock",
@@ -2576,11 +2576,11 @@
     },
     {
       "path": "requirements.lock",
-      "sha256": "e0b1e2ef7cbd458533def98798bc6f6848d82bd28add7e28e6a41af7dbfbecd0"
+      "sha256": "2b6b7bc3ce3fb1b4e4ab8972928c52a17732fbd10dffe5c7875176a9b54218f4"
     },
     {
       "path": "requirements.txt",
-      "sha256": "236c2297438c9e063e426ed482b1cb6bb28f417e972ccf1c007c637e12b92361"
+      "sha256": "0a40b53ea4a37eb443423d595e3496e61ee2286d8bedd2f2fd5eaa5885dd74dc"
     }
   ],
   "resolution": {
@@ -2588,17 +2588,17 @@
     "index": "https://pypi.org/simple",
     "managed_lock_python_range": ">=3.11,<3.13",
     "policy": "One exact lowest-common version set with target-specific wheel hashes for glibc 2.17+/manylinux-compatible x86_64, macOS 11 x86_64/arm64, and Windows amd64. Unlisted interpreters, libc families, platforms, and architectures fail closed.",
-    "reviewed_metadata_sha256": "3e867828627e3e0a5d920ce30a2c0f0aa983bc72ba5e07cc4aff2dce52b36b76",
-    "source_date_epoch": 1783728000,
+    "reviewed_metadata_sha256": "1443ad38bd63df56ab51265aa80ec5d25ff1b06a7d73d088e59eb857dfcb064e",
+    "source_date_epoch": 1796602505,
     "subject_binding": "Generated release SBOM binds the exact Git commit; this inventory binds all input manifests, normalized target resolver evidence, and third-party notices by SHA-256.",
     "supported_python_versions": [
       "3.11",
       "3.12"
     ],
     "target_evidence_class": "cross-target-pip-resolution-requiring-native-ci-confirmation",
-    "third_party_notices_sha256": "b90c38b4cce60c06c0090be31ee721d3482640923d9ff6f3c711c047317746d0"
+    "third_party_notices_sha256": "f79cb4e5b807b0d1b66e37b7c9796275583f3de41e27a52fd0e07db9ca6c5976"
   },
-  "resolved_at": "2026-07-11T00:00:00Z",
+  "resolved_at": "2026-12-07T00:15:05Z",
   "schema_version": "1.0.0",
   "targets": [
     {
@@ -2711,7 +2711,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "e716f394b8b734477ab89f601652d92750dd66ad2923dbb872870bc279de0d1d",
+      "resolution_evidence_sha256": "042a9c07d5a8a03b785ecd23d745b2b0b1da664d2591acbb0667e3e39af37eef",
       "resolver": "pip / PyPI"
     },
     {
@@ -2824,7 +2824,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "7faf3943c65b627d5f71577d776719750de401a04f8e82b88eefd7050486b25c",
+      "resolution_evidence_sha256": "c129121bf5ee9d1e49087d5f85bf167d12aca1c4363c1444a25a06a9f8ff531c",
       "resolver": "pip / PyPI"
     },
     {
@@ -2937,7 +2937,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "fd8d15119b0407a9c3b774a3a69f89ba4ef9d2bbd256b634bf47acab4e8af71e",
+      "resolution_evidence_sha256": "83e3ae1eb3a428bc8d6363259f84e08bae3d1bb671019222762ec5943c9993ad",
       "resolver": "pip / PyPI"
     },
     {
@@ -3050,7 +3050,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "d67b6bfb0bd6e90140d69b49062adf99699215b26003ce07bfe82f88d8219b85",
+      "resolution_evidence_sha256": "616ba15e7cd003bf7e8b78a8a8ba185e02d9b7d1deddc8afba8dac61062ffd39",
       "resolver": "pip / PyPI"
     },
     {
@@ -3163,7 +3163,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "acc718d7b2276ed4ff3fbf1e8e23c62e9ac58347883a06d132cd4fc6cc31365f",
+      "resolution_evidence_sha256": "5c930f1a2d76a4e8bb6f8e7c45091e8e8617e60096dc3fd132534918a8a325c4",
       "resolver": "pip / PyPI"
     },
     {
@@ -3276,7 +3276,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "08bfd00efb5760f53d14dbbf16c2e4f1c147cd568f142938b42a8f9b4daee3ff",
+      "resolution_evidence_sha256": "89f1cad9cfe0235a7c3d753c3ca2e863af4f0a3f63176c3e06c00d460f1a7063",
       "resolver": "pip / PyPI"
     },
     {
@@ -3400,7 +3400,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "e89e384d3e0af159b1d7e16220341f05300d4f5d63da5ccf48236ca8fa57dd60",
+      "resolution_evidence_sha256": "bc20bd674344c1cd9a836c76c613ffe71f28bc8ff903988eb7cf19dd6a5a114b",
       "resolver": "pip / PyPI"
     },
     {
@@ -3524,7 +3524,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "development",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "1fac03c9618b4640c276d5f1d990aff8476921c76c4a55155981fd991ea3479b",
+      "resolution_evidence_sha256": "654b2c28900533bfe33335320a5199c05be79f82e02f99ed2038f9c4710ce6b3",
       "resolver": "pip / PyPI"
     },
     {
@@ -3533,25 +3533,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-            "sha256": "40d918bce2b427a0c4ba189df7a006ac0c7277c180aee4617d99e9ccaaf59e6a",
-            "url": "https://files.pythonhosted.org/packages/89/5a/7071a621eb2d052d64efd5da2ef55ecdac7c3b0c6e4f9d519e9c66d987ef/brotli-1.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+            "filename": "brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "sha256": "6b3c3d5794212a54434b4856f808f7bdf7ad48eacadaadb5b2346fc9a639365a",
+            "url": "https://files.pythonhosted.org/packages/71/7e/c1d314406ce47a39180fc66114681d9ac10c2c667e14e4dc1a5e5089f4fb/brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -3852,25 +3852,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -3901,7 +3901,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "c124a7cacaabb35452010dc68676b2b49ebe81408ae20500ed2d7a3e0c14ad21",
+      "resolution_evidence_sha256": "0060be0b17e3b08ef7f752d2ef8084f23e72a27fdb76aa889088bcd2327d3ffc",
       "resolver": "pip / PyPI"
     },
     {
@@ -3910,25 +3910,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-            "sha256": "072e7624b1fc4d601036ab3f4f27942ef772887e876beff0301d261210bca97f",
-            "url": "https://files.pythonhosted.org/packages/03/a7/03aa61fbc3c5cbf99b44d158665f9b0dd3d8059be16c460208d9e385c837/brotli-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+            "filename": "brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "sha256": "4b9dd0173ca5e01d1eb307d3c184fe8c09bdc168ede560889b1018d216d38c61",
+            "url": "https://files.pythonhosted.org/packages/b6/cc/b0b5b6b1ff4544bec3a702d5ad2e0badf22db296d16277a6ee59dabaffdc/brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -4229,25 +4229,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -4278,7 +4278,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "23768ae4619c098c518c8d8b7b24283e2152fde68ca918e0166abffad7bbb5c3",
+      "resolution_evidence_sha256": "40ba7c7b41432e2783369ccffd32c6f99badf3d36be8fc933059239ab18f6fdf",
       "resolver": "pip / PyPI"
     },
     {
@@ -4287,25 +4287,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp311-cp311-macosx_10_9_universal2.whl",
-            "sha256": "15b33fe93cedc4caaff8a0bd1eb7e3dab1c61bb22a0bf5bdfdfd97cd7da79744",
-            "url": "https://files.pythonhosted.org/packages/7a/ef/f285668811a9e1ddb47a18cb0b437d5fc2760d537a2fe8a57875ad6f8448/brotli-1.2.0-cp311-cp311-macosx_10_9_universal2.whl"
+            "filename": "brotli-1.2.1-cp311-cp311-macosx_10_9_universal2.whl",
+            "sha256": "970a3dbce807a3f5c2b8232036052bade01e4bc92ade37d73ea3750418307fa1",
+            "url": "https://files.pythonhosted.org/packages/63/f5/213512faee9562f069cc0d228a8dce8097d5517e15fdf48b8f05d53e6b55/brotli-1.2.1-cp311-cp311-macosx_10_9_universal2.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -4606,25 +4606,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -4655,7 +4655,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "ee7e0115fa561328e2d379214b64ce5a32c7313dcd4e25ce4391f5c55c444efe",
+      "resolution_evidence_sha256": "e511222350f201a183018d050159c20c55996b94a80ae8cf7e1f02443e8cc356",
       "resolver": "pip / PyPI"
     },
     {
@@ -4664,25 +4664,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp312-cp312-macosx_10_13_universal2.whl",
-            "sha256": "35d382625778834a7f3061b15423919aa03e4f5da34ac8e02c074e4b75ab4f84",
-            "url": "https://files.pythonhosted.org/packages/11/ee/b0a11ab2315c69bb9b45a2aaed022499c9c24a205c3a49c3513b541a7967/brotli-1.2.0-cp312-cp312-macosx_10_13_universal2.whl"
+            "filename": "brotli-1.2.1-cp312-cp312-macosx_10_13_universal2.whl",
+            "sha256": "3975fb11f63e212b87a087e4a910187b522c6969a4989ca362d6f85f9dc36acd",
+            "url": "https://files.pythonhosted.org/packages/34/5d/dcf82117cbb506cfe0b75a00c34f2f7e850e5d933d80c0e50e2a191f1fee/brotli-1.2.1-cp312-cp312-macosx_10_13_universal2.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -4983,25 +4983,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -5032,7 +5032,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "78fb744ff2b9bf243eee4631beeb07c493b4bc1d7be05461cf8492cb38983710",
+      "resolution_evidence_sha256": "e2de55e8d7a504b65f9b13d88cf6059225324b8c724c6381969fe792ba5e77e8",
       "resolver": "pip / PyPI"
     },
     {
@@ -5041,25 +5041,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp311-cp311-macosx_10_9_x86_64.whl",
-            "sha256": "898be2be399c221d2671d29eed26b6b2713a02c2119168ed914e7d00ceadb56f",
-            "url": "https://files.pythonhosted.org/packages/50/62/a3b77593587010c789a9d6eaa527c79e0848b7b860402cc64bc0bc28a86c/brotli-1.2.0-cp311-cp311-macosx_10_9_x86_64.whl"
+            "filename": "brotli-1.2.1-cp311-cp311-macosx_10_9_x86_64.whl",
+            "sha256": "59ec359a56f44277ad424fb4b7cf1a0ae2fd855b35ba8f15dcfbcabb3fb51aeb",
+            "url": "https://files.pythonhosted.org/packages/3e/5a/7b31d12915cbd1b7bdf5a0ba290159290d7af5904bda55a17770cae89f00/brotli-1.2.1-cp311-cp311-macosx_10_9_x86_64.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -5360,25 +5360,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -5409,7 +5409,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "92802d3f93d910b55526e5bd33431cf75ce42460100fb1251423d00bcfb493cc",
+      "resolution_evidence_sha256": "438dcb29035634a2bfaaf434d857f7600e06720cd3d37aa81db0638cdf30ff75",
       "resolver": "pip / PyPI"
     },
     {
@@ -5418,25 +5418,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp312-cp312-macosx_10_13_x86_64.whl",
-            "sha256": "7a61c06b334bd99bc5ae84f1eeb36bfe01400264b3c352f968c6e30a10f9d08b",
-            "url": "https://files.pythonhosted.org/packages/e1/2f/29c1459513cd35828e25531ebfcbf3e92a5e49f560b1777a9af7203eb46e/brotli-1.2.0-cp312-cp312-macosx_10_13_x86_64.whl"
+            "filename": "brotli-1.2.1-cp312-cp312-macosx_10_13_x86_64.whl",
+            "sha256": "de499e2492c8106a5e163d3cf5b6726e2797f9234cfbc6055fbb5f9d8f198f39",
+            "url": "https://files.pythonhosted.org/packages/98/c3/59d6445882214a47eab34e763aacc8dce18c4e7f9c5e2d9c95df9a7f7a3d/brotli-1.2.1-cp312-cp312-macosx_10_13_x86_64.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -5737,25 +5737,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -5786,7 +5786,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "027b81f0a88b596be22dd34a28b4265a4c00ad4359a4bd450b1740fc41bcea8e",
+      "resolution_evidence_sha256": "5c1a93ab24b13616bb3bbb56946234618876f1e5cb3c6049b2ec3b7c74e72964",
       "resolver": "pip / PyPI"
     },
     {
@@ -5795,25 +5795,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp311-cp311-win_amd64.whl",
-            "sha256": "022426c9e99fd65d9475dce5c195526f04bb8be8907607e27e747893f6ee3e24",
-            "url": "https://files.pythonhosted.org/packages/02/8b/ecb5761b989629a4758c394b9301607a5880de61ee2ee5fe104b87149ebc/brotli-1.2.0-cp311-cp311-win_amd64.whl"
+            "filename": "brotli-1.2.1-cp311-cp311-win_amd64.whl",
+            "sha256": "7248c282d7d6aef4ae89363da5fc3df7b9250eb04b252622955296eb5d0ea82f",
+            "url": "https://files.pythonhosted.org/packages/f4/6d/1001898f9e6666027f5357f846d8d7b80e743a3e49703d128cf8ed91abe8/brotli-1.2.1-cp311-cp311-win_amd64.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -6114,25 +6114,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -6163,7 +6163,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.11",
-      "resolution_evidence_sha256": "a84d59ce76ccf4a0415078ea1b218155ad7c1edfb5dfa6ee87484b9507c731f0",
+      "resolution_evidence_sha256": "24d82e5ca96f87fe75b02eec5e1efdd294c2fc64a13ca75feab9b2c2944980fe",
       "resolver": "pip / PyPI"
     },
     {
@@ -6172,25 +6172,25 @@
       "components": [
         {
           "artifact": {
-            "filename": "brotli-1.2.0-cp312-cp312-win_amd64.whl",
-            "sha256": "b35c13ce241abdd44cb8ca70683f20c0c079728a36a996297adb5334adfc1c44",
-            "url": "https://files.pythonhosted.org/packages/1c/4e/bc1dcac9498859d5e353c9b153627a3752868a9d5f05ce8dedd81a2354ab/brotli-1.2.0-cp312-cp312-win_amd64.whl"
+            "filename": "brotli-1.2.1-cp312-cp312-win_amd64.whl",
+            "sha256": "f5342b8256476554b4045db8b7bf4dc4044d0405485f220f0cd80764bc0d7faf",
+            "url": "https://files.pythonhosted.org/packages/3e/82/b7f6c56393f2224ff4108cf1cc255921be1c0ae5962163edbe367c8a55bc/brotli-1.2.1-cp312-cp312-win_amd64.whl"
           },
           "direct": false,
           "name": "brotli",
-          "purl": "pkg:pypi/brotli@1.2.0",
-          "version": "1.2.0"
+          "purl": "pkg:pypi/brotli@1.2.1",
+          "version": "1.2.1"
         },
         {
           "artifact": {
-            "filename": "certifi-2026.6.17-py3-none-any.whl",
-            "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-            "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+            "filename": "certifi-2026.10.19-py3-none-any.whl",
+            "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+            "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
           },
           "direct": false,
           "name": "certifi",
-          "purl": "pkg:pypi/certifi@2026.6.17",
-          "version": "2026.6.17"
+          "purl": "pkg:pypi/certifi@2026.10.19",
+          "version": "2026.10.19"
         },
         {
           "artifact": {
@@ -6491,25 +6491,25 @@
         },
         {
           "artifact": {
-            "filename": "urllib3-2.7.0-py3-none-any.whl",
-            "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-            "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "urllib3",
-          "purl": "pkg:pypi/urllib3@2.7.0",
-          "version": "2.7.0"
+          "purl": "pkg:pypi/urllib3@2.8.0",
+          "version": "2.8.0"
         },
         {
           "artifact": {
-            "filename": "weasyprint-69.0-py3-none-any.whl",
-            "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-            "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+            "filename": "weasyprint-70.0-py3-none-any.whl",
+            "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+            "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
           },
           "direct": true,
           "name": "weasyprint",
-          "purl": "pkg:pypi/weasyprint@69.0",
-          "version": "69.0"
+          "purl": "pkg:pypi/weasyprint@70.0",
+          "version": "70.0"
         },
         {
           "artifact": {
@@ -6540,7 +6540,7 @@
       "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
       "profile": "runtime",
       "python_version": "3.12",
-      "resolution_evidence_sha256": "939fab68d949feddfa9a325f2a52f868fa29ef8a1b666455188e2447b97e2473",
+      "resolution_evidence_sha256": "1b72de729d993a52d340a29469318567a6f6510fe0a6c16ce4bcae9b363800bd",
       "resolver": "pip / PyPI"
     }
   ]

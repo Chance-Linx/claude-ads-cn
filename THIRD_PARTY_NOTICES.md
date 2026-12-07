@@ -25,6 +25,8 @@ Dependencies are installed from their publishers and retain their own licenses:
 
 - Requests: Apache-2.0.
 - urllib3: MIT.
+- Brotli: MIT.
+- Certifi: MPL-2.0.
 - Playwright for Python: Apache-2.0.
 - Cryptography: Apache-2.0 or BSD-3-Clause.
 - Pillow: MIT-CMU.
