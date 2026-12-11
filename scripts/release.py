@@ -112,7 +112,7 @@ ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 # notice review. The inventory digest is filled from the reviewed canonical
 # document; keeping it in executable verifier code makes self-consistent
 # archive/manifest/SBOM/checksum forgery fail closed.
-EXPECTED_DEPENDENCY_INVENTORY_SHA256 = "cb18843308479650cf52733d852feadac3503ee051533253578540cfd7162895"
+EXPECTED_DEPENDENCY_INVENTORY_SHA256 = "dbd529458bc7c8d2c542644b141222dc8c8e31737495ffb408cd373c2563240d"
 EXPECTED_THIRD_PARTY_NOTICES_SHA256 = "1a5a613b9a9b6c1ee4b408802a3dac124cdc03fbf28a7fc35ad7b662758aa5fe"
 EXPECTED_EXTERNAL_RUNTIME_DEPENDENCIES_SHA256 = "061c3d081a070f80dafa1ed1de2871a53ce283fb311474c8ccb8617db814e32d"
 INVENTORY_RESOLVED_AT = "2026-12-11T11:40:50Z"
