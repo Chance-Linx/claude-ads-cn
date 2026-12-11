@@ -12,7 +12,7 @@ import platform
 import sys
 
 
-EXPECTED_INVENTORY_SHA256 = "dbd529458bc7c8d2c542644b141222dc8c8e31737495ffb408cd373c2563240d"
+EXPECTED_INVENTORY_SHA256 = "cdb0ae9b6c54afd8cd134262720d9249e4b4656ebc7892a3c2cfd6176c17eff9"
 
 
 def digest(path: Path) -> str:
