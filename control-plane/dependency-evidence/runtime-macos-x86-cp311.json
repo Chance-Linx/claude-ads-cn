@@ -134,14 +134,14 @@
     },
     {
       "artifact": {
-        "filename": "matplotlib-3.11.0-cp311-cp311-macosx_10_12_x86_64.whl",
-        "sha256": "f857524b442f0f36e641868ce2171aafa88cb0bc0644f4e1d8a5df9b32649fef",
-        "url": "https://files.pythonhosted.org/packages/ce/a2/78f662f1b18968531f67d3fcde1b7ea8496920bacd4f16ddb5b79d112e46/matplotlib-3.11.0-cp311-cp311-macosx_10_12_x86_64.whl"
+        "filename": "matplotlib-3.11.1-cp311-cp311-macosx_10_12_x86_64.whl",
+        "sha256": "b7cf158e7add54a8d51ac9b5a84abd6d4e13ed4951b4f25f1c5139f41c2addb2",
+        "url": "https://files.pythonhosted.org/packages/6e/d0/791aa183dd88491555cf7d4be0b52b0bcf6c3c2a2c22c815a2e819bf53e2/matplotlib-3.11.1-cp311-cp311-macosx_10_12_x86_64.whl"
       },
       "direct": true,
       "name": "matplotlib",
-      "purl": "pkg:pypi/matplotlib@3.11.0",
-      "version": "3.11.0"
+      "purl": "pkg:pypi/matplotlib@3.11.1",
+      "version": "3.11.1"
     },
     {
       "artifact": {
@@ -378,10 +378,10 @@
     "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-11T11:40:50Z",
+  "resolved_at": "2026-12-11T12:36:08Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796989250,
+  "source_date_epoch": 1796992568,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",
@@ -396,5 +396,5 @@
     "sys_platform": "darwin"
   },
   "source_pip_version": "26.1.2",
-  "source_report_sha256": "3e9c79da9df7f5e063fa66ba8857f27c92e8a1af44b31314ed53ef80c56c896b"
+  "source_report_sha256": "45bc55dce9611d85bf5b30e0760d5ea722b13cb1513c09fee942e1e301857f80"
 }
