@@ -440,6 +440,19 @@ function Main {
         [void]$Undo.Add($Entry)
     }
 
+    function Get-Sha256([string]$Path) {
+        # Windows PowerShell 5.1 may inherit a PowerShell 7 module path from
+        # its caller. Use the framework API without relying on module discovery.
+        $Stream = [IO.File]::OpenRead($Path)
+        $Sha256 = [Security.Cryptography.SHA256]::Create()
+        try {
+            return [BitConverter]::ToString($Sha256.ComputeHash($Stream)).Replace('-', '')
+        } finally {
+            $Sha256.Dispose()
+            $Stream.Dispose()
+        }
+    }
+
     function Save-InstallFile([string]$Destination) {
         $Backup = ''
         if ([IO.File]::Exists($Destination)) {
@@ -562,7 +575,7 @@ function Main {
         # that without a separately privileged or external trust root.
         $Prior = Read-ValidPriorManifest
         $PriorManifestHash = if ([IO.File]::Exists($ManifestPath)) {
-            (Get-FileHash -LiteralPath $ManifestPath -Algorithm SHA256).Hash
+            Get-Sha256 $ManifestPath
         }
         $PriorFiles = $Prior.Files
         $PriorDirectories = $Prior.Directories
@@ -580,8 +593,7 @@ function Main {
                 throw "Incomplete managed runtime. Run a dependency install to repair it before skipping dependencies."
             }
             $PriorReceipt = Get-Content -LiteralPath $ReceiptPath -Raw | ConvertFrom-Json
-            if ((Get-FileHash -LiteralPath $InstalledLock -Algorithm SHA256).Hash -ne
-                $PriorReceipt.requirements_lock_sha256) {
+            if ((Get-Sha256 $InstalledLock) -ne $PriorReceipt.requirements_lock_sha256) {
                 throw "Installed lock does not match the managed receipt. Run a dependency install before skipping dependencies."
             }
             $PreserveRuntime = $true
@@ -626,7 +638,7 @@ function Main {
         }
         $TransactionDir = $TransactionPath
         $LockedManifestHash = if ([IO.File]::Exists($ManifestPath)) {
-            (Get-FileHash -LiteralPath $ManifestPath -Algorithm SHA256).Hash
+            Get-Sha256 $ManifestPath
         }
         if ($LockedManifestHash -ne $PriorManifestHash) {
             throw "Ownership manifest changed during preflight. Re-run the installer."
