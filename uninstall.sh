@@ -96,6 +96,12 @@ main() {
     SKILL_BASE_CANON=$(CDPATH= cd -- "$SKILL_BASE" && pwd -P)
     AGENT_DIR_CANON=$(CDPATH= cd -- "$AGENT_DIR" && pwd -P)
 
+    transaction_path="${SKILL_BASE_CANON}/.claude-ads-install-transaction"
+    if ! (umask 077; mkdir -- "$transaction_path"); then
+        echo "✗ An installation is active or needs recovery. Inspect $transaction_path." >&2
+        exit 1
+    fi
+    trap 'rmdir -- "$transaction_path"' EXIT
     local MANIFEST_PATH="${SKILL_BASE}/.claude-ads-${TARGET}.manifest"
     if [ ! -f "$MANIFEST_PATH" ]; then
         echo "✗ Ownership manifest not found: ${MANIFEST_PATH}" >&2

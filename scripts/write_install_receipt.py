@@ -12,7 +12,7 @@ import platform
 import sys
 
 
-EXPECTED_INVENTORY_SHA256 = "cb18843308479650cf52733d852feadac3503ee051533253578540cfd7162895"
+EXPECTED_INVENTORY_SHA256 = "f7a18a238e26ec5964bddaf2c688a8265bff2c2e0add006970c25edbb63f3950"
 
 
 def digest(path: Path) -> str:
@@ -27,6 +27,10 @@ def write_receipt(inventory_path: Path, lock_path: Path, evidence_path: Path, re
     if digest(inventory_path) != EXPECTED_INVENTORY_SHA256:
         raise ValueError("dependency inventory is not the reviewed document")
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    lock_sha256 = digest(lock_path)
+    lock_entry = next(item for item in inventory["manifests"] if item["path"] == "requirements.lock")
+    if lock_entry["sha256"] != lock_sha256:
+        raise ValueError("installed lock does not match the reviewed inventory")
     target = next((item for item in inventory["targets"] if item["id"] == target_id), None)
     if target is None or target["profile"] != "runtime":
         raise ValueError("unknown runtime target")
@@ -53,11 +57,14 @@ def write_receipt(inventory_path: Path, lock_path: Path, evidence_path: Path, re
         selected[name] = {"name": name, "version": component["version"], "artifact": artifact}
     if set(selected) != set(expected):
         raise ValueError("installed closure does not equal the target inventory")
-    installed = {
-        canonical(distribution.metadata.get("Name", "")): distribution.version
-        for distribution in metadata.distributions()
-        if distribution.metadata.get("Name")
-    }
+    installed = {}
+    for distribution in metadata.distributions():
+        name = canonical(distribution.metadata.get("Name", ""))
+        if not name:
+            continue
+        if name in installed:
+            raise ValueError(f"duplicate installed distribution: {name}")
+        installed[name] = distribution.version
     bootstrap = {"pip", "setuptools", "wheel"}
     unexpected = sorted(set(installed) - set(expected) - bootstrap)
     missing = sorted(set(expected) - set(installed))
@@ -72,7 +79,7 @@ def write_receipt(inventory_path: Path, lock_path: Path, evidence_path: Path, re
         "schema_version": "1.0.0", "receipt_class": "managed-python-runtime-install",
         "target_id": target_id, "target": {key: target[key] for key in ("python_version", "implementation", "os", "arch", "abi")},
         "resolver": "pip / PyPI", "python_full_version": platform.python_version(), "pip_version": pip_version,
-        "requirements_lock_sha256": digest(lock_path), "dependency_inventory_sha256": digest(inventory_path),
+        "requirements_lock_sha256": lock_sha256, "dependency_inventory_sha256": digest(inventory_path),
         "target_evidence_sha256": digest(evidence_path), "pip_install_report_sha256": hashlib.sha256(report_data).hexdigest(),
         "components": [selected[name] for name in sorted(selected)],
     }

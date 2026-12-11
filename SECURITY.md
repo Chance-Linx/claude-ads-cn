@@ -31,7 +31,9 @@ Only the latest version receives security updates.
   receipt naming the attestation, issuer, trust key, environment, and artifact.
 - Error messages are scrubbed via `sanitize_error()` before reaching stdout, JSON output, or audit reports — strips `key=`, `token=`, `secret=`, `password=`, and bare `Bearer <token>` substrings
 - GitHub Actions are pinned to full commit SHAs; Dependabot auto-merge is restricted to patch updates only
-- `pip-audit` runs on every CI build and fails on any reported vulnerability (no severity threshold — strictest policy)
+- CI runs `pip-audit --strict` against both Python locks with the documented
+  temporary cryptography exceptions. The audit covers Python distribution
+  advisories. [Audit scope, exceptions, and bundled-library findings](SECURITY_AUDIT_EXCEPTIONS.md)
 
 ## Outbound Network Destinations
 

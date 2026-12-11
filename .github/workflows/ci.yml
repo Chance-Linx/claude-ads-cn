@@ -91,6 +91,8 @@ jobs:
       - name: Audit dependencies for known vulnerabilities
         run: |
           python -m pip install pip-audit==2.10.0
+          # Python distribution advisories only. Bundled native libraries
+          # (including Pillow's Brotli) are tracked separately in SECURITY_AUDIT_EXCEPTIONS.md.
           audit_ignores=(
             --ignore-vuln PYSEC-2026-3552
             --ignore-vuln PYSEC-2026-3553
@@ -153,55 +155,19 @@ jobs:
           if ($PSVersionTable.PSVersion.Major -ne 5) { throw "Windows PowerShell 5.1 is required" }
           python -m pytest tests/scripts/test_installer_security.py -v --tb=short -k "windows_powershell_51 or windows_uninstall or windows_installer_managed"
 
-      - name: Exercise real managed install, repeat install, and uninstall (Unix)
-        if: runner.os != 'Windows'
+      - name: Prepare the previous reviewed distribution for real-lock transition tests
         shell: bash
         run: |
-          probe="$RUNNER_TEMP/claude-ads-managed-install"
-          for pass in 1 2; do
-            bash install.sh --target=claude --source=local --skill-dir="$probe/skills" --agent-dir="$probe/agents"
-            python scripts/verify_managed_install.py --skill-dir "$probe/skills/ads"
-          done
-          "$probe/skills/ads/.venv/bin/python" -c "import pathlib,sysconfig; p=pathlib.Path(sysconfig.get_paths()['purelib'])/'unexpected_probe-1.0.dist-info'; p.mkdir(exist_ok=True); (p/'METADATA').write_text('Metadata-Version: 2.1\nName: unexpected-probe\nVersion: 1.0\n')"
-          if bash install.sh --target=claude --source=local --skill-dir="$probe/skills" --agent-dir="$probe/agents"; then
-            echo "poisoned managed environment unexpectedly passed repeat install" >&2
-            exit 1
-          fi
-          test ! -e "$probe/skills/ads/managed-runtime-receipt.json"
-          test ! -e "$probe/skills/ads/.venv"
-          bash uninstall.sh --target=claude --skill-dir="$probe/skills" --agent-dir="$probe/agents"
-          test ! -e "$probe/skills/ads/managed-runtime-receipt.json"
-          test ! -e "$probe/skills/ads/.venv"
+          previous=0e47813080e93ca8b59266c7ef74dc78c994e794
+          git fetch --no-tags --depth=1 origin "$previous"
+          git archive --format=zip --output="$RUNNER_TEMP/claude-ads-previous.zip" "$previous"
 
-      - name: Exercise real managed install, repeat install, and uninstall (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
+      - name: Exercise real locked upgrades, rollbacks, failed installs, and uninstall
+        env:
+          CLAUDE_ADS_PREVIOUS_DIST: ${{ runner.temp }}/claude-ads-previous
         run: |
-          $probe = Join-Path $env:RUNNER_TEMP "claude-ads-managed-install"
-          foreach ($pass in 1, 2) {
-            ./install.ps1 -Target claude -Source local -SkillDir "$probe/skills" -AgentDir "$probe/agents"
-            python scripts/verify_managed_install.py --skill-dir "$probe/skills/ads"
-            if ($LASTEXITCODE -ne 0) { throw "managed install verification failed" }
-          }
-          ./install.ps1 -Target claude -Source local -NoDeps -SkillDir "$probe/skills" -AgentDir "$probe/agents"
-          if (-not (Test-Path "$probe/skills/ads/managed-runtime-receipt.json")) { throw "NoDeps repeat stranded the managed receipt" }
-          if (-not (Test-Path "$probe/skills/ads/.venv")) { throw "NoDeps repeat stranded the managed environment" }
-          python scripts/verify_managed_install.py --skill-dir "$probe/skills/ads"
-          if ($LASTEXITCODE -ne 0) { throw "NoDeps repeat invalidated the managed install" }
-          & "$probe/skills/ads/.venv/Scripts/python.exe" -c 'import pathlib,sysconfig; p=pathlib.Path(sysconfig.get_paths()["purelib"])/"unexpected_probe-1.0.dist-info"; p.mkdir(exist_ok=True); (p/"METADATA").write_text("Metadata-Version: 2.1\nName: unexpected-probe\nVersion: 1.0\n")'
-          $failedClosed = $false
-          try {
-            ./install.ps1 -Target claude -Source local -SkillDir "$probe/skills" -AgentDir "$probe/agents"
-          } catch {
-            $failedClosed = $true
-          }
-          if (-not $failedClosed) { throw "poisoned managed environment unexpectedly passed repeat install" }
-          if (Test-Path "$probe/skills/ads/managed-runtime-receipt.json") { throw "stale receipt survived failed repeat install" }
-          if (Test-Path "$probe/skills/ads/.venv") { throw "failed managed environment survived repeat install" }
-          ./uninstall.ps1 -Target claude -SkillDir "$probe/skills" -AgentDir "$probe/agents"
-          if (Test-Path "$probe/skills/ads/managed-runtime-receipt.json") { throw "receipt survived uninstall" }
-          if (Test-Path "$probe/skills/ads/.venv") { throw "managed environment survived uninstall" }
-          exit 0
+          python -m zipfile -e "${{ runner.temp }}/claude-ads-previous.zip" "${{ runner.temp }}/claude-ads-previous"
+          python -m pytest tests/scripts/test_installer_transitions.py -v --tb=short
 
   package-smoke:
     name: Reproducible package smoke test

@@ -2576,7 +2576,7 @@
     },
     {
       "path": "requirements.lock",
-      "sha256": "0d4756207f202bb89ac8bf0ee03a450d8c1ceb17e1b74d25341a4c17369b9ed4"
+      "sha256": "bc0aa357e1238751b9284c2bf0bd1f182acdefb388eee52fa63481ec49754773"
     },
     {
       "path": "requirements.txt",

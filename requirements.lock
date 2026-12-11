@@ -1,6 +1,6 @@
 # Claude Ads runtime dependency lock
 # Exact lowest-common versions and the union of wheel hashes for the verified
-# CPython 3.11/3.12 matrix: manylinux2014 x86_64, macOS 11 x86_64/arm64,
+# CPython 3.11/3.12 matrix: Linux x86_64 (glibc 2.27+), macOS 11 x86_64/arm64,
 # and Windows amd64. Regenerate only from publisher artifacts and update the
 # dependency inventory in the same review.
 brotli==1.2.1 \
