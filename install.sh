@@ -243,14 +243,34 @@ main() {
     TEMP_DIR=""
     MANIFEST_TMP=""
     TRANSACTION=""
+    CLEANUP_DIR=""
     local BACKUP_NUMBER=0
     finish_install() {
-        local status=$? kind destination backup restored=1
+        local status=$? kind destination backup restored=1 retired entry
         trap - EXIT
-        if [ -n "$TRANSACTION" ]; then
+        retired="${CLEANUP_DIR}/committed"
+        if [ -n "$CLEANUP_DIR" ] && { [ -e "$retired" ] || [ -L "$retired" ]; }; then
+            # Renaming the transaction committed the install and released its
+            # lock. Keep the journal if any retired payload cannot be removed.
+            set --
+            if [ ! -L "$CLEANUP_DIR" ] && [ ! -L "$retired" ] && [ -d "$retired" ]; then
+                for entry in "$retired"/* "$retired"/.[!.]* "$retired"/..?*; do
+                    [ "$entry" != "$retired/undo" ] || continue
+                    [ -e "$entry" ] || [ -L "$entry" ] || continue
+                    set -- "$@" "$entry"
+                done
+                if { [ "$#" -eq 0 ] || rm -rf -- "$@"; } &&
+                    rm -f -- "$retired/undo" && rmdir -- "$retired" "$CLEANUP_DIR"; then
+                    CLEANUP_DIR=""
+                fi
+            fi
+            if [ -n "$CLEANUP_DIR" ]; then
+                echo "⚠ Deferred installation backup cleanup: $CLEANUP_DIR" >&2
+            fi
+        elif [ -n "$TRANSACTION" ]; then
             # Replay in reverse so newly created directories are empty again.
             # Keep backups and the journal if any restore itself fails.
-            if [ ! -f "$TRANSACTION/committed" ] && [ -f "$TRANSACTION/undo" ]; then
+            if [ -f "$TRANSACTION/undo" ]; then
                 while IFS=$'\t' read -r kind destination backup; do
                     if [ -L "$destination" ] || ! assert_owned_destination "$(canonical_destination "$destination")"; then
                         restored=0
@@ -279,6 +299,9 @@ main() {
             else
                 echo "✗ Restore failed. Keep the backups and undo journal in $TRANSACTION for recovery." >&2
                 status=1
+            fi
+            if [ -n "$CLEANUP_DIR" ]; then
+                rmdir -- "$CLEANUP_DIR" 2>/dev/null || true
             fi
         fi
         rm -rf "${TEMP_DIR:-}" "${MANIFEST_TMP:-}" || status=1
@@ -611,7 +634,11 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
     save_file "$MANIFEST_PATH"
     mv -f -- "$MANIFEST_TMP" "$MANIFEST_PATH"
     MANIFEST_TMP=""
-    touch -- "$TRANSACTION/committed"
+    # Publish by renaming into a private sibling directory on the same
+    # filesystem. If the rename fails, the active journal can still roll back.
+    CLEANUP_DIR=$(mktemp -d "${SKILL_BASE_CANON}/.claude-ads-install-cleanup.XXXXXX")
+    mv -- "$TRANSACTION" "$CLEANUP_DIR/committed"
+    TRANSACTION=""
     echo "✓ Ownership manifest: ${MANIFEST_PATH}"
 
     echo ""

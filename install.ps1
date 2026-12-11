@@ -432,6 +432,7 @@ function Main {
     # Clone to temp directory
     $TempDir = $null
     $TransactionDir = $null
+    $CleanupDir = $null
     $Undo = [System.Collections.Generic.List[object]]::new()
 
     function Add-Undo([string]$Kind, [string]$Destination, [string]$Backup = '') {
@@ -730,7 +731,12 @@ function Main {
         Save-InstallFile $ManifestPath
         Move-Item -LiteralPath $ManifestTemp -Destination $ManifestPath -Force
         Assert-CurrentUserOwnedFile $ManifestPath
-        [IO.File]::WriteAllText((Join-Path $TransactionDir 'committed'), '')
+        # Publish by renaming the transaction out of the active path.
+        $CleanupPath = Join-Path $SkillBase (".claude-ads-install-cleanup." + [IO.Path]::GetRandomFileName())
+        New-Item -ItemType Directory -Path $CleanupPath -ErrorAction Stop | Out-Null
+        $CleanupDir = $CleanupPath
+        [IO.Directory]::Move($TransactionDir, (Join-Path $CleanupDir 'committed'))
+        $TransactionDir = $null
         Write-Host "OK Ownership manifest: $ManifestPath" -ForegroundColor Green
 
         Write-Host ""
@@ -763,9 +769,24 @@ function Main {
         Write-Host "To uninstall: .\uninstall.ps1 -Target $Target"
     }
     finally {
-        if ($TransactionDir) {
+        $Retired = if ($CleanupDir) { Join-Path $CleanupDir 'committed' }
+        if ($Retired -and [IO.Directory]::Exists($Retired)) {
+            try {
+                Assert-SafeRecursiveTree $Retired
+                foreach ($Entry in (Get-ChildItem -LiteralPath $Retired -Force)) {
+                    if ($Entry.Name -ne 'undo.jsonl') {
+                        Remove-Item -LiteralPath $Entry.FullName -Recurse -Force -ErrorAction Stop
+                    }
+                }
+                [IO.File]::Delete((Join-Path $Retired 'undo.jsonl'))
+                [IO.Directory]::Delete($Retired)
+                [IO.Directory]::Delete($CleanupDir)
+            } catch {
+                Write-Warning "Deferred installation backup cleanup: ${CleanupDir}. $($_.Exception.Message)" -WarningAction Continue
+            }
+        } elseif ($TransactionDir) {
             $Restored = $true
-            if (-not [IO.File]::Exists((Join-Path $TransactionDir 'committed'))) {
+            if ($Undo.Count -gt 0) {
                 for ($Index = $Undo.Count - 1; $Index -ge 0; $Index--) {
                     $Entry = $Undo[$Index]
                     $Destination = $Entry.destination
@@ -800,6 +821,9 @@ function Main {
                 Remove-Item -LiteralPath $TransactionDir -Recurse -Force -ErrorAction Stop
             } else {
                 Write-Warning "Keep the backups and undo journal in $TransactionDir for recovery."
+            }
+            if ($CleanupDir) {
+                Remove-Item -LiteralPath $CleanupDir -ErrorAction SilentlyContinue
             }
         }
         # Cleanup temp directory

@@ -1,5 +1,6 @@
 """Native transitions between two reviewed, hash-locked distributions."""
 
+import csv
 import hashlib
 import os
 from pathlib import Path
@@ -16,7 +17,7 @@ PREVIOUS = os.environ.get("CLAUDE_ADS_PREVIOUS_DIST")
 pytestmark = pytest.mark.skipif(not PREVIOUS, reason="requires the previous reviewed distribution")
 
 
-def test_real_locked_upgrade_downgrade_failure_and_no_deps(tmp_path):
+def test_real_locked_transitions_and_deferred_cleanup(tmp_path, request):
     previous = Path(PREVIOUS).resolve()
     assert previous.joinpath("requirements.lock").is_file()
     roots = [tmp_path / "skills", tmp_path / "agents"]
@@ -45,6 +46,7 @@ def test_real_locked_upgrade_downgrade_failure_and_no_deps(tmp_path):
             assert fails_with in result.stdout + result.stderr, result.stdout + result.stderr
         else:
             assert result.returncode == 0, result.stdout + result.stderr
+        return result.stdout + result.stderr
 
     def install(source, *, old_entry=False, no_deps=False, fails_with=None):
         entry = previous if old_entry else ROOT
@@ -56,8 +58,9 @@ def test_real_locked_upgrade_downgrade_failure_and_no_deps(tmp_path):
         ]
         if no_deps:
             command.append("-NoDeps" if windows else "--no-deps")
-        run(command, fails_with=fails_with)
+        output = run(command, fails_with=fails_with)
         assert not transaction.exists()
+        return output
 
     def installed_from(source):
         lock = (source / "requirements.lock").read_bytes()
@@ -116,6 +119,30 @@ assert ImageFont.truetype(font, size=20).getlength("A") == 10
     assert user_file.read_text(encoding="utf-8") == "keep"
 
     install(previous, old_entry=True)
+    unrelated_cleanup = roots[0] / ".claude-ads-install-cleanup.user-owned"
+    unrelated_cleanup.mkdir()
+    unrelated_file = unrelated_cleanup / "keep.txt"
+    unrelated_file.write_text("keep", encoding="utf-8")
+    probe_dir = venv / "protected-cleanup"
+    probe_file = probe_dir / "keep.txt"
+    retired = None
+
+    def restore_access():
+        # Restore permissions even if an assertion fails before we learn
+        # whether the probe stayed active or was atomically retired.
+        retired_roots = roots[0].glob(".claude-ads-install-cleanup.*/committed")
+        for directory in (probe_dir, transaction / "venv" / probe_dir.name,
+                          *(root / "venv" / probe_dir.name for root in retired_roots)):
+            if not directory.is_dir():
+                continue
+            if windows:
+                file = directory / probe_file.name
+                if file.exists():
+                    run(["icacls", str(file), "/remove:d", sid])
+                run(["icacls", str(directory), "/remove:d", sid])
+            else:
+                directory.chmod(0o755)
+
     for current, candidate in ((previous, ROOT), (ROOT, previous)):
         tracked = [manifest, receipt, skill / "requirements.lock", skill / "requirements.txt",
                    skill / "scripts/write_install_receipt.py", venv / "install-report.json"]
@@ -138,7 +165,37 @@ assert ImageFont.truetype(font, size=20).getlength("A") == 10
         assert sentinel.read_text(encoding="utf-8") == "old runtime"
         assert user_file.read_text(encoding="utf-8") == "keep"
         installed_from(current)
-        install(candidate)
+        if current == previous:
+            probe_dir.mkdir()
+            probe_file.write_text("old runtime", encoding="utf-8")
+            if windows:
+                identity = subprocess.check_output(["whoami", "/user", "/fo", "csv", "/nh"], text=True)
+                sid = "*" + next(csv.reader(identity.splitlines()))[1]
+                request.addfinalizer(restore_access)
+                # Either DELETE on the file or DELETE_CHILD on its parent
+                # could permit deletion on Windows. Deny both on the probe.
+                run(["icacls", str(probe_dir), "/deny", f"{sid}:(DC)"])
+                run(["icacls", str(probe_file), "/deny", f"{sid}:(DE)"])
+            else:
+                request.addfinalizer(restore_access)
+                probe_dir.chmod(0o555)
+                (venv / "cleanup-link").symlink_to(unrelated_cleanup, target_is_directory=True)
+            with pytest.raises(PermissionError):
+                probe_file.unlink()
+            output = install(candidate)
+            retired, = (path for path in roots[0].glob(".claude-ads-install-cleanup.*")
+                        if path != unrelated_cleanup)
+            assert "Deferred installation backup cleanup:" in output
+            assert "".join(str(retired).split()) in "".join(output.split())
+            state = retired / "committed"
+            journal = state / ("undo.jsonl" if windows else "undo")
+            assert journal.is_file() and ".venv" in journal.read_text(encoding="utf-8-sig")
+            assert (state / "venv" / probe_dir.name / probe_file.name).read_text(
+                encoding="utf-8") == "old runtime"
+            installed_from(candidate)
+            install(candidate, no_deps=True)
+        else:
+            install(candidate)
         assert not sentinel.exists()
         installed_from(candidate)
 
@@ -159,3 +216,9 @@ assert "unexpected-probe" not in {d.metadata["Name"] for d in metadata.distribut
 """])
     uninstall()
     assert user_file.read_text(encoding="utf-8") == "keep"
+    assert unrelated_file.read_text(encoding="utf-8") == "keep"
+    assert (retired / "committed/venv" / probe_dir.name / probe_file.name).is_file()
+    restore_access()
+    shutil.rmtree(retired)
+    assert not retired.exists()
+    assert unrelated_file.read_text(encoding="utf-8") == "keep"

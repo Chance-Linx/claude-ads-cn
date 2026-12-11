@@ -336,6 +336,37 @@ def test_bash_installer_refuses_unowned_venv(tmp_path, monkeypatch):
 
 
 @BASH_INSTALLER_ONLY
+def test_bash_failed_commit_rename_restores_prior_install(tmp_path, monkeypatch):
+    skills, agents = _install(tmp_path)
+    manifest = skills / ".claude-ads-claude.manifest"
+    main_skill = skills / "ads" / "SKILL.md"
+    main_skill.write_text("prior owned contents", encoding="utf-8")
+    prior_manifest = manifest.read_bytes()
+    fake_bin = tmp_path / "fake-mv"
+    fake_bin.mkdir()
+    move = fake_bin / "mv"
+    move.write_text(
+        '#!/bin/sh\nfor arg do destination="$arg"; done\n'
+        'case "$destination" in */.claude-ads-install-cleanup.*/committed)\n'
+        '  echo "controlled commit rename failure" >&2; exit 73 ;;\nesac\n'
+        'exec /bin/mv "$@"\n',
+        encoding="utf-8",
+    )
+    move.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake_bin}:{os.environ['PATH']}")
+    result = _run(
+        "install.sh", "--source=local", "--no-deps",
+        f"--skill-dir={skills}", f"--agent-dir={agents}",
+    )
+    assert result.returncode == 73
+    assert "controlled commit rename failure" in result.stderr
+    assert manifest.read_bytes() == prior_manifest
+    assert main_skill.read_text(encoding="utf-8") == "prior owned contents"
+    assert not (skills / ".claude-ads-install-transaction").exists()
+    assert not list(skills.glob(".claude-ads-install-cleanup.*"))
+
+
+@BASH_INSTALLER_ONLY
 def test_bash_preserves_interrupted_install_for_recovery(tmp_path):
     skills, agents = _install(tmp_path)
     transaction = skills / ".claude-ads-install-transaction"
