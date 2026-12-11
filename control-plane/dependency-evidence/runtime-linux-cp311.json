@@ -167,14 +167,14 @@
     },
     {
       "artifact": {
-        "filename": "pillow-12.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-        "sha256": "8bd7903a5f2a4545f6fd5935c90058b89d30045568985a71c79f5fd6edf9b91e",
-        "url": "https://files.pythonhosted.org/packages/d3/f1/00b7278c7dd52b17ad4329153748f87b6756ec195ff786c2bdf12518337d/pillow-12.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
+        "url": "https://files.pythonhosted.org/packages/36/46/f509b74787f40ce0627501089d630b2c741b63b244c1f40b640b3b01e181/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
       },
       "direct": true,
       "name": "pillow",
-      "purl": "pkg:pypi/pillow@12.2.0",
-      "version": "12.2.0"
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "version": "13.0.0"
     },
     {
       "artifact": {
@@ -375,25 +375,26 @@
   "evidence_class": "cross-target-pip-resolution-requiring-native-ci-confirmation",
   "evidence_id": "runtime-linux-cp311",
   "normalization_notes": [
-    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately.",
-    "The source environment records interpreter and platform identifiers from the pip report."
+    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-07T00:15:05Z",
+  "resolved_at": "2026-12-11T11:40:50Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796602505,
+  "source_date_epoch": 1796989250,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",
     "os_name": "posix",
     "platform_machine": "arm64",
     "platform_python_implementation": "CPython",
+    "platform_release": "27.2.0",
     "platform_system": "Darwin",
+    "platform_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
     "python_full_version": "3.11.15",
     "python_version": "3.11",
     "sys_platform": "darwin"
   },
   "source_pip_version": "26.1.2",
-  "source_report_sha256": "59df29e9fd09204a4226083c00f54135b4afce44521c88cea333f675fcd743a3"
+  "source_report_sha256": "b88f8699e922e5c86d050cdd0f1d90a5fa03b3c3d6c855baa04592183e6e69f5"
 }

@@ -34,7 +34,7 @@
       "included_in_python_sbom": false,
       "cross_platform_feature_attestation": "not-claimed",
       "source_ids": ["weasyprint-70-install", "cyclonedx-1.5-json"],
-      "tested_surface": "A deterministic real-PDF integration smoke runs on the Ubuntu full-test job only.",
+      "tested_surface": "The Ubuntu full-test CI job runs a real-PDF integration smoke. Linux minimum-version checks exercise the same smoke with compatible Pango and other native libraries.",
       "release_requirement": "Validate Pango and other WeasyPrint native/system dependencies on the actual execution host before enabling PDF output."
     }
   ]

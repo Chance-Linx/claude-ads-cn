@@ -41,7 +41,7 @@ def _fake_python(tmp_path: Path, target: str, fail_venv: bool = False) -> Path:
     directory.mkdir()
     script = directory / "python3"
     if target.count("|") == 3:
-        target += "|glibc|2.17|supported" if "|linux|" in target else "|none|11.0|supported"
+        target += "|glibc|2.27|supported" if "|linux|" in target else "|none|11.0|supported"
     script.write_text(
         "#!/bin/sh\n"
         f"if [ \"$1\" = \"-c\" ]; then printf '%s\\n' '{target}'; exit 0; fi\n"
@@ -260,6 +260,27 @@ def test_unsupported_python_fails_before_any_destination_mutation(tmp_path):
     )
     assert result.returncode != 0
     assert "No verified dependency lock target" in result.stderr
+    assert not skills.exists()
+    assert not agents.exists()
+
+
+@BASH_INSTALLER_ONLY
+def test_linux_below_glibc_floor_fails_before_any_destination_mutation(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+    (tmp_path / "sitecustomize.py").write_text(
+        "import platform\n"
+        "platform.system = lambda: 'Linux'\n"
+        "platform.machine = lambda: 'x86_64'\n"
+        "platform.libc_ver = lambda: ('glibc', '2.26')\n",
+        encoding="utf-8",
+    )
+    skills, agents = tmp_path / "skills", tmp_path / "agents"
+    result = _run(
+        "install.sh", "--target=claude", "--source=local",
+        f"--skill-dir={skills}", f"--agent-dir={agents}",
+    )
+    assert result.returncode != 0
+    assert "glibc 2.27 or later (detected 2.26)" in result.stderr
     assert not skills.exists()
     assert not agents.exists()
 

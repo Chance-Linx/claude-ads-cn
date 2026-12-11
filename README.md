@@ -177,9 +177,10 @@ Set-Location claude-ads-cn
 .\install.ps1 -Source local
 ```
 
-Managed dependencies support CPython 3.11 and 3.12 on the declared Linux,
-macOS, and Windows wheel matrix. Unsupported interpreters fail before the
-destination changes. Use `--no-deps` or `-NoDeps` for a skill-only install.
+托管 Python 依赖支持 CPython 3.11 和 3.12，适用于 glibc 2.27 及以上的
+Linux x86-64、macOS 11 及以上（Intel 和 Apple Silicon）以及 Windows x86-64。
+Linux 的 glibc 低于 2.27 时，安装器会在修改目标目录前停止并显示检测到的版本。
+可升级 Linux 环境，或使用 `--no-deps`（PowerShell 使用 `-NoDeps`）仅安装技能。
 
 Browser capture requires an operator-installed Playwright browser payload. PDF
 rendering requires the host's WeasyPrint and Pango system libraries. These are

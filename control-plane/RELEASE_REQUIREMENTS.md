@@ -77,8 +77,9 @@ capability loses its test evidence, or required remote CI does not pass.
 ## Installation and packaging gates
 
 - Python-wheel resolution, install, upgrade, and uninstall are tested on the
-  declared Linux, macOS, and Windows interpreter tuples. This is not a claim of
-  cross-platform Playwright browser or WeasyPrint PDF feature execution.
+  declared Linux (glibc 2.27+ on x86-64), macOS, and Windows interpreter tuples.
+  This is not a claim of cross-platform Playwright browser or WeasyPrint PDF
+  feature execution.
 - Installation does not silently mutate global Python or execute unverified
   network content.
 - Uninstall removes only ownership-manifest entries and leaves no unowned files.

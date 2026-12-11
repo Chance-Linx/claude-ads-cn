@@ -1,6 +1,6 @@
 # Claude Ads - Python Dependencies
 # Bounded version pinning with security-conscious minimums
-# Last updated: December 7, 2026
+# Last updated: December 11, 2026
 
 # Core dependencies (landing page analysis, brand screenshots)
 requests>=2.32.4,<3.0.0           # CVE-2024-47081, CVE-2024-35195 fixes
@@ -9,7 +9,7 @@ urllib3>=2.8.0,<3.0.0             # PYSEC-2026-4175 through PYSEC-2026-4177
 cryptography>=48.0.1,<49.0.0      # GHSA-537c-gmf6-5ccf fix; Ed25519 release/egress verification
 
 # Image validation (used by format-adapter agent)
-Pillow>=11.0.0,<13.0.0            # Image dimension validation
+Pillow>=13.0.0,<14.0.0            # Image validation; security fixes in 13.0.0
 
 # PDF report generation (canonical JSON renderer plus retained legacy helper)
 weasyprint>=70.0,<71.0            # Canonical PDF renderer; PYSEC-2026-3940 and PYSEC-2026-4311

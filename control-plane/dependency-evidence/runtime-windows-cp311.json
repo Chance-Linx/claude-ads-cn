@@ -167,14 +167,14 @@
     },
     {
       "artifact": {
-        "filename": "pillow-12.2.0-cp311-cp311-win_amd64.whl",
-        "sha256": "6e6b2a0c538fc200b38ff9eb6628228b77908c319a005815f2dde585a0664b60",
-        "url": "https://files.pythonhosted.org/packages/69/42/836b6f3cd7f3e5fa10a1f1a5420447c17966044c8fbf589cc0452d5502db/pillow-12.2.0-cp311-cp311-win_amd64.whl"
+        "filename": "pillow-13.0.0-cp311-cp311-win_amd64.whl",
+        "sha256": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3",
+        "url": "https://files.pythonhosted.org/packages/7d/f6/6e2d96413e4c9dbec12ea584d9e646d602877d4cce3ea669099f959deac6/pillow-13.0.0-cp311-cp311-win_amd64.whl"
       },
       "direct": true,
       "name": "pillow",
-      "purl": "pkg:pypi/pillow@12.2.0",
-      "version": "12.2.0"
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "version": "13.0.0"
     },
     {
       "artifact": {
@@ -375,25 +375,26 @@
   "evidence_class": "cross-target-pip-resolution-requiring-native-ci-confirmation",
   "evidence_id": "runtime-windows-cp311",
   "normalization_notes": [
-    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately.",
-    "The source environment records interpreter and platform identifiers from the pip report."
+    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-07T00:15:05Z",
+  "resolved_at": "2026-12-11T11:40:50Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796602505,
+  "source_date_epoch": 1796989250,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",
     "os_name": "posix",
     "platform_machine": "arm64",
     "platform_python_implementation": "CPython",
+    "platform_release": "27.2.0",
     "platform_system": "Darwin",
+    "platform_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
     "python_full_version": "3.11.15",
     "python_version": "3.11",
     "sys_platform": "darwin"
   },
   "source_pip_version": "26.1.2",
-  "source_report_sha256": "31bd1fef1964917e395983f8bac4552938cf1ec10e2438986385cb56e4307bc0"
+  "source_report_sha256": "52a952a0c1e6bffe0289db56f42ae88c252b68a8dcad4ebb555a4e13f9377c84"
 }

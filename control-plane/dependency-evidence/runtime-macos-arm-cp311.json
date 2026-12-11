@@ -167,14 +167,14 @@
     },
     {
       "artifact": {
-        "filename": "pillow-12.2.0-cp311-cp311-macosx_11_0_arm64.whl",
-        "sha256": "71cde9a1e1551df7d34a25462fc60325e8a11a82cc2e2f54578e5e9a1e153d65",
-        "url": "https://files.pythonhosted.org/packages/47/a1/d5ff69e747374c33a3b53b9f98cca7889fce1fd03d79cdc4e1bccc6c5a87/pillow-12.2.0-cp311-cp311-macosx_11_0_arm64.whl"
+        "filename": "pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl",
+        "sha256": "37290fbef0c73e2d51d594eb78fded7dc7170d1c3ad0a890269e6fd8c8c4e061",
+        "url": "https://files.pythonhosted.org/packages/0b/d2/2c12cb4fbb5d95f38d1001ff3d95fafcb830077018cba40e56a8f932dfbc/pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl"
       },
       "direct": true,
       "name": "pillow",
-      "purl": "pkg:pypi/pillow@12.2.0",
-      "version": "12.2.0"
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "version": "13.0.0"
     },
     {
       "artifact": {
@@ -375,25 +375,26 @@
   "evidence_class": "cross-target-pip-resolution-requiring-native-ci-confirmation",
   "evidence_id": "runtime-macos-arm-cp311",
   "normalization_notes": [
-    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately.",
-    "The source environment records interpreter and platform identifiers from the pip report."
+    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-07T00:15:05Z",
+  "resolved_at": "2026-12-11T11:40:50Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796602505,
+  "source_date_epoch": 1796989250,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",
     "os_name": "posix",
     "platform_machine": "arm64",
     "platform_python_implementation": "CPython",
+    "platform_release": "27.2.0",
     "platform_system": "Darwin",
+    "platform_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
     "python_full_version": "3.11.15",
     "python_version": "3.11",
     "sys_platform": "darwin"
   },
   "source_pip_version": "26.1.2",
-  "source_report_sha256": "c1865e096c242c22893088c3d0ff4a0f8dab72b7f452d852d4b0a4ae45e89231"
+  "source_report_sha256": "d995308f09aee71b848af1abe3290ad196cc1a24582f9119943cb89891ab7e0c"
 }

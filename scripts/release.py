@@ -112,15 +112,16 @@ ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 # notice review. The inventory digest is filled from the reviewed canonical
 # document; keeping it in executable verifier code makes self-consistent
 # archive/manifest/SBOM/checksum forgery fail closed.
-EXPECTED_DEPENDENCY_INVENTORY_SHA256 = "51e78458a6bb834220955039a697a0eee5971a333723e8ac677f5482906d752f"
-EXPECTED_THIRD_PARTY_NOTICES_SHA256 = "f79cb4e5b807b0d1b66e37b7c9796275583f3de41e27a52fd0e07db9ca6c5976"
-EXPECTED_EXTERNAL_RUNTIME_DEPENDENCIES_SHA256 = "b806fbc8e0e198746896999b1a13b04bb609853cb3d898fab46210b10dbf0604"
-INVENTORY_RESOLVED_AT = "2026-12-07T00:15:05Z"
-INVENTORY_SOURCE_DATE_EPOCH = 1796602505
+EXPECTED_DEPENDENCY_INVENTORY_SHA256 = "cb18843308479650cf52733d852feadac3503ee051533253578540cfd7162895"
+EXPECTED_THIRD_PARTY_NOTICES_SHA256 = "1a5a613b9a9b6c1ee4b408802a3dac124cdc03fbf28a7fc35ad7b662758aa5fe"
+EXPECTED_EXTERNAL_RUNTIME_DEPENDENCIES_SHA256 = "061c3d081a070f80dafa1ed1de2871a53ce283fb311474c8ccb8617db814e32d"
+INVENTORY_RESOLVED_AT = "2026-12-11T11:40:50Z"
+INVENTORY_SOURCE_DATE_EPOCH = 1796989250
 INVENTORY_PYTHON_REQUIRES = ">=3.11,<3.13"
+LINUX_MINIMUM_GLIBC = (2, 27)
 INVENTORY_POLICY = (
     "One exact lowest-common version set with target-specific wheel hashes for "
-    "glibc 2.17+/manylinux-compatible x86_64, macOS 11 x86_64/arm64, and "
+    "glibc 2.27+/manylinux-compatible x86_64, macOS 11 x86_64/arm64, and "
     "Windows amd64. Unlisted interpreters, libc families, platforms, and "
     "architectures fail closed."
 )
@@ -446,7 +447,7 @@ def _wheel_is_compatible(filename: str, target: dict[str, object], name: str, ve
                 match = re.fullmatch(r"manylinux_(\d+)_(\d+)_x86_64", platform_tag)
                 if not match:
                     raise ReleaseError(f"wheel platform is incompatible with {target['id']}/{name}")
-                if (int(match.group(1)), int(match.group(2))) <= (2, 17):
+                if (int(match.group(1)), int(match.group(2))) <= LINUX_MINIMUM_GLIBC:
                     compatible_baseline = True
         if not compatible_baseline:
             raise ReleaseError(f"wheel requires a newer glibc baseline: {target['id']}/{name}")
