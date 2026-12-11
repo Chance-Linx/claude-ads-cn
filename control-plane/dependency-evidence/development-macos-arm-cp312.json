@@ -114,10 +114,10 @@
     "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-11T12:36:08Z",
+  "resolved_at": "2026-12-11T12:38:43Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796992568,
+  "source_date_epoch": 1796992723,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",

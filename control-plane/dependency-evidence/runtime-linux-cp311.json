@@ -178,14 +178,14 @@
     },
     {
       "artifact": {
-        "filename": "playwright-1.61.0-py3-none-manylinux1_x86_64.whl",
-        "sha256": "54f3b39f6eab832e33458c1dd7da0b5682aedab3b09ae731b5c59fa12fd2024e",
-        "url": "https://files.pythonhosted.org/packages/ab/f8/a35bf179e4ba2522c1893635094a64e407572547bd61528820fc0abc87fe/playwright-1.61.0-py3-none-manylinux1_x86_64.whl"
+        "filename": "playwright-1.62.0-py3-none-manylinux1_x86_64.whl",
+        "sha256": "ba33bae6a13b3d9d354c751cb618af357d20fe1d57767cbcce52079bbef17ad3",
+        "url": "https://files.pythonhosted.org/packages/43/6b/b24aebc2b04bffcb342bccf96e287c78b363e1615bed5cea97500cc0393a/playwright-1.62.0-py3-none-manylinux1_x86_64.whl"
       },
       "direct": true,
       "name": "playwright",
-      "purl": "pkg:pypi/playwright@1.61.0",
-      "version": "1.61.0"
+      "purl": "pkg:pypi/playwright@1.62.0",
+      "version": "1.62.0"
     },
     {
       "artifact": {
@@ -378,10 +378,10 @@
     "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-11T12:36:08Z",
+  "resolved_at": "2026-12-11T12:38:43Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796992568,
+  "source_date_epoch": 1796992723,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",
@@ -396,5 +396,5 @@
     "sys_platform": "darwin"
   },
   "source_pip_version": "26.1.2",
-  "source_report_sha256": "2a44c9e95806653ae23bb82d0820fda99efbb388c42c2cf43acf14408c36f177"
+  "source_report_sha256": "91f1aa58376034984ead018f784b2470cfaa93803f60cd16f9d6cc29cfc2f060"
 }
