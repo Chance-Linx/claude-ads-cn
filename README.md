@@ -177,14 +177,25 @@ Set-Location claude-ads-cn
 .\install.ps1 -Source local
 ```
 
-Managed dependencies support CPython 3.11 and 3.12 on the declared Linux,
-macOS, and Windows wheel matrix. Unsupported interpreters fail before the
-destination changes. Use `--no-deps` or `-NoDeps` for a skill-only install.
+托管 Python 依赖支持 CPython 3.11 和 3.12，适用于 glibc 2.27 及以上的
+Linux x86-64、macOS 11 及以上（Intel 和 Apple Silicon）以及 Windows x86-64。
+Linux 的 glibc 低于 2.27 时，安装器会在修改目标目录前停止并显示检测到的版本。
+可升级 Linux 环境，或使用 `--no-deps`（PowerShell 使用 `-NoDeps`）跳过 Python
+依赖安装。已有的托管环境会保留原锁和回执，仍可用标准卸载命令移除。
 
-Browser capture requires an operator-installed Playwright browser payload. PDF
-rendering requires the host's WeasyPrint and Pango system libraries. These are
-documented in the
-[external runtime dependency manifest](control-plane/manifests/external-runtime-dependencies.json).
+glibc 2.27 是 Linux 托管 Python wheel 安装的下限。运行 Playwright 桌面浏览器
+截图时，还需满足其系统要求并单独安装浏览器。锁定版本的 Linux 浏览器运行要求为
+Debian 12/13 或 Ubuntu 22.04/24.04/26.04。安装 Playwright Python 包成功
+不代表该机器能启动浏览器。PDF 渲染还需要兼容的 WeasyPrint 系统库（包括
+Pango），详见项目的[外部运行时依赖清单](control-plane/manifests/external-runtime-dependencies.json)
+和 [Playwright 1.61 系统要求](https://github.com/microsoft/playwright/blob/v1.61.0/docs/src/intro-python.md#system-requirements)。
+
+升级或回退托管依赖时，安装器会在原路径创建干净环境。安装失败会还原上一次
+安装。若进程被强制结束，保留技能根目录中的 `.claude-ads-install-transaction`
+以供恢复，待安装进程退出后按[恢复说明](control-plane/INSTALL_RECOVERY.md)处理。
+
+严格 Python 依赖审计和 Pillow wheel 内嵌的 Brotli 风险分别记录在
+[依赖安全记录](SECURITY_AUDIT_EXCEPTIONS.md)。
 
 Uninstall only manifest-owned files:
 

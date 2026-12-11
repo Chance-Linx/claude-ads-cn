@@ -52,7 +52,9 @@ def verify(repository: Path, skill_dir: Path) -> dict[str, object]:
     components = receipt.get("components")
     if not isinstance(components, list) or len(components) != 33:
         raise ValueError("managed runtime receipt closure mismatch")
-    if receipt.get("requirements_lock_sha256") != _sha256(repository / "requirements.lock"):
+    if receipt.get("requirements_lock_sha256") != _sha256(repository / "requirements.lock") or receipt.get(
+        "requirements_lock_sha256"
+    ) != _sha256(skill_dir / "requirements.lock"):
         raise ValueError("managed runtime receipt lock binding mismatch")
     inventory_path = repository / "control-plane/manifests/dependency-inventory.json"
     if receipt.get("dependency_inventory_sha256") != _sha256(inventory_path):
@@ -64,6 +66,8 @@ def verify(repository: Path, skill_dir: Path) -> dict[str, object]:
     python = skill_dir / ".venv" / ("Scripts/python.exe" if platform.system() == "Windows" else "bin/python")
     if not python.is_file():
         raise ValueError("managed runtime interpreter is missing")
+    if receipt.get("pip_install_report_sha256") != _sha256(skill_dir / ".venv" / "install-report.json"):
+        raise ValueError("managed runtime receipt pip report binding mismatch")
     checks = (
         [str(python), "-m", "pip", "check"],
         [str(python), "-c", "import claude_ads_core; print(claude_ads_core.__version__)"],

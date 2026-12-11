@@ -168,6 +168,13 @@ function Main {
 
     [void](Assert-NoReparseChain $SkillBase)
     [void](Assert-NoReparseChain $AgentDirResolved)
+    $TransactionPath = Join-Path $SkillBase ".claude-ads-install-transaction"
+    try {
+        New-Item -ItemType Directory -Path $TransactionPath -ErrorAction Stop | Out-Null
+    } catch {
+        throw "An installation is active or needs recovery. Inspect $TransactionPath. $($_.Exception.Message)"
+    }
+    try {
     [void](Assert-NoReparseChain $ManifestPath $SkillBase)
     $ManifestItem = Get-Item -LiteralPath $ManifestPath -Force -ErrorAction SilentlyContinue
     if ($null -eq $ManifestItem -or $ManifestItem.PSIsContainer -or
@@ -258,6 +265,9 @@ function Main {
     Remove-Item -LiteralPath $ManifestPath -Force
 
     Write-Host "[OK] Claude Ads uninstalled." -ForegroundColor Green
+    } finally {
+        [IO.Directory]::Delete($TransactionPath)
+    }
 }
 
 Main
