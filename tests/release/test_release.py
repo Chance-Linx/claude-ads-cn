@@ -412,9 +412,12 @@ def test_normalized_target_evidence_is_honest_about_foreign_source_and_native_ci
     linux = json.loads((root / "control-plane/dependency-evidence/runtime-linux-cp311.json").read_text(encoding="utf-8"))
     windows = json.loads((root / "control-plane/dependency-evidence/development-windows-cp311.json").read_text(encoding="utf-8"))
     assert linux["evidence_class"] == "cross-target-pip-resolution-requiring-native-ci-confirmation"
-    assert linux["source_environment"]["python_version"] == "3.14"
-    assert linux["source_environment"]["sys_platform"] == "linux"
-    assert windows["normalization_notes"] and "colorama" in windows["normalization_notes"][0]
+    assert linux["source_environment"]["python_version"] == "3.11"
+    assert linux["source_environment"]["sys_platform"] == "darwin"
+    assert linux["environment"]["os"] == "linux"
+    assert windows["source_environment"] == linux["source_environment"]
+    assert windows["environment"]["os"] == "windows"
+    assert any("colorama" in note for note in windows["normalization_notes"])
 
 
 def test_standalone_verify_rejects_self_consistent_archive_inventory_tamper(tmp_path: Path) -> None:

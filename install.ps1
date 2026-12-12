@@ -431,6 +431,37 @@ function Main {
 
     # Clone to temp directory
     $TempDir = $null
+    $TransactionDir = $null
+    $CleanupDir = $null
+    $Undo = [System.Collections.Generic.List[object]]::new()
+
+    function Add-Undo([string]$Kind, [string]$Destination, [string]$Backup = '') {
+        $Entry = [pscustomobject]@{kind = $Kind; destination = $Destination; backup = $Backup}
+        $Entry | ConvertTo-Json -Compress | Add-Content -LiteralPath "$TransactionDir\undo.jsonl" -Encoding UTF8
+        [void]$Undo.Add($Entry)
+    }
+
+    function Get-Sha256([string]$Path) {
+        # Windows PowerShell 5.1 may inherit a PowerShell 7 module path from
+        # its caller. Use the framework API without relying on module discovery.
+        $Stream = [IO.File]::OpenRead($Path)
+        $Sha256 = [Security.Cryptography.SHA256]::Create()
+        try {
+            return [BitConverter]::ToString($Sha256.ComputeHash($Stream)).Replace('-', '')
+        } finally {
+            $Sha256.Dispose()
+            $Stream.Dispose()
+        }
+    }
+
+    function Save-InstallFile([string]$Destination) {
+        $Backup = ''
+        if ([IO.File]::Exists($Destination)) {
+            $Backup = "file-$($Undo.Count)"
+            [IO.File]::Copy($Destination, (Join-Path $TransactionDir $Backup))
+        }
+        Add-Undo 'F' $Destination $Backup
+    }
 
     try {
         if ($Source -eq 'git') {
@@ -544,9 +575,30 @@ function Main {
         # principal can still alter it; a local manifest cannot defend against
         # that without a separately privileged or external trust root.
         $Prior = Read-ValidPriorManifest
+        $PriorManifestHash = if ([IO.File]::Exists($ManifestPath)) {
+            Get-Sha256 $ManifestPath
+        }
         $PriorFiles = $Prior.Files
         $PriorDirectories = $Prior.Directories
         $PriorRecursiveDirs = $Prior.RecursiveDirectories
+        $InstalledLock = Join-Path $SkillDirResolved "requirements.lock"
+        $InstalledRequirements = Join-Path $SkillDirResolved "requirements.txt"
+        $PreserveRuntime = $false
+        if ((-not $AllowPip -or $NoDeps) -and $PriorRecursiveDirs.Contains($VenvDir) -and
+            $PriorFiles.Contains($ReceiptPath) -and ((Test-Path -LiteralPath $VenvDir) -or
+            (Test-Path -LiteralPath $ReceiptPath))) {
+            if (-not (Test-Path -LiteralPath $VenvDir -PathType Container) -or
+                -not (Test-Path -LiteralPath $ReceiptPath -PathType Leaf) -or
+                -not (Test-Path -LiteralPath $InstalledLock -PathType Leaf) -or
+                -not $PriorFiles.Contains($InstalledLock)) {
+                throw "Incomplete managed runtime. Run a dependency install to repair it before skipping dependencies."
+            }
+            $PriorReceipt = Get-Content -LiteralPath $ReceiptPath -Raw | ConvertFrom-Json
+            if ((Get-Sha256 $InstalledLock) -ne $PriorReceipt.requirements_lock_sha256) {
+                throw "Installed lock does not match the managed receipt. Run a dependency install before skipping dependencies."
+            }
+            $PreserveRuntime = $true
+        }
         [void](Assert-SafeConfiguredRoot $SkillBase)
         [void](Assert-SafeConfiguredRoot $AgentDirResolved)
         foreach ($Directory in $PlannedDirs) {
@@ -579,12 +631,26 @@ function Main {
         # before copying so a concurrent replacement cannot bypass the guard.
         New-Item -ItemType Directory -Path $SkillBase -Force | Out-Null
         New-Item -ItemType Directory -Path $AgentDirResolved -Force | Out-Null
+        $TransactionPath = Join-Path $SkillBase ".claude-ads-install-transaction"
+        try {
+            New-Item -ItemType Directory -Path $TransactionPath -ErrorAction Stop | Out-Null
+        } catch {
+            throw "An installation is active or needs recovery. Inspect $TransactionPath. $($_.Exception.Message)"
+        }
+        $TransactionDir = $TransactionPath
+        $LockedManifestHash = if ([IO.File]::Exists($ManifestPath)) {
+            Get-Sha256 $ManifestPath
+        }
+        if ($LockedManifestHash -ne $PriorManifestHash) {
+            throw "Ownership manifest changed during preflight. Re-run the installer."
+        }
         $OwnedPlannedDirs = [System.Collections.Generic.HashSet[string]]::new($StringComparer)
         foreach ($Directory in @($PlannedDirs | Sort-Object Length)) {
             [void](Assert-NoReparseChain $Directory)
             $DirectoryItem = Get-Item -LiteralPath $Directory -Force -ErrorAction SilentlyContinue
             if ($null -eq $DirectoryItem) {
                 New-Item -ItemType Directory -Path $Directory | Out-Null
+                Add-Undo 'D' $Directory
                 [void]$OwnedPlannedDirs.Add($Directory)
             } elseif ($PriorDirectories.Contains($Directory)) {
                 [void]$OwnedPlannedDirs.Add($Directory)
@@ -592,19 +658,58 @@ function Main {
         }
         Write-Host "Installing guarded skill, sub-skill, agent, and runtime files..."
         foreach ($PlannedFile in $FilePlan) {
+            if ($PreserveRuntime -and ($PlannedFile.Destination -eq $InstalledLock -or
+                $PlannedFile.Destination -eq $InstalledRequirements)) { continue }
             [void](Assert-NoReparseChain $PlannedFile.Destination)
             $DestinationItem = Get-Item -LiteralPath $PlannedFile.Destination -Force -ErrorAction SilentlyContinue
             if ($null -ne $DestinationItem -and
                 ($DestinationItem.PSIsContainer -or -not $PriorFiles.Contains($PlannedFile.Destination))) {
                 throw "Refusing to overwrite unowned file: $($PlannedFile.Destination)"
             }
+            Save-InstallFile $PlannedFile.Destination
             Copy-Item -LiteralPath $PlannedFile.Source -Destination $PlannedFile.Destination -Force
         }
 
-        # Commit exact canonical ownership before dependency installation so a
-        # later pip failure remains recoverable with uninstall.  Preserve safe
-        # prior entries that disappeared from this distribution (and a managed
-        # runtime during -NoDeps) so an upgrade never strands owned artifacts.
+        Write-Host ""
+        if ($AllowPip -and -not $NoDeps) {
+            # Retire the old environment to a backup. Create and execute the
+            # new one at the original prefix so its launchers remain usable.
+            Assert-SafeRecursiveTree $VenvDir
+            if ([IO.Directory]::Exists($VenvDir)) {
+                Add-Undo 'R' $VenvDir 'venv'
+                [IO.Directory]::Move($VenvDir, (Join-Path $TransactionDir 'venv'))
+            } else {
+                Add-Undo 'R' $VenvDir
+            }
+            Write-Host "Installing exact hashed Python dependencies into a managed virtual environment..."
+            $Failure = "Exact hashed dependency installation failed; no moving-range fallback was attempted."
+            $ErrorActionPreference = "Continue"
+            & $ManagedPython.Source -m venv $VenvDir
+            if ($LASTEXITCODE -ne 0) { throw $Failure }
+            $VenvPython = "$VenvDir\Scripts\python.exe"
+            & $VenvPython -m pip install -q --report "$VenvDir\install-report.json" --require-hashes --only-binary=:all: -r $InstalledLock
+            if ($LASTEXITCODE -ne 0) { throw $Failure }
+            $SitePackages = & $VenvPython -c "import sysconfig; print(sysconfig.get_paths()['purelib'])"
+            if ($LASTEXITCODE -ne 0) { throw $Failure }
+            [IO.File]::WriteAllText((Join-Path $SitePackages "claude-ads-core.pth"), "$ScriptsDir`n")
+            & $VenvPython -m pip check
+            if ($LASTEXITCODE -ne 0) { throw $Failure }
+            $NewReceipt = Join-Path $TransactionDir "receipt.json"
+            & $VenvPython "$ScriptsDir\write_install_receipt.py" --inventory "$SourceDir\control-plane\manifests\dependency-inventory.json" --lock $InstalledLock --evidence "$SourceDir\control-plane\dependency-evidence\$DependencyTargetId.json" --pip-report "$VenvDir\install-report.json" --target-id $DependencyTargetId --output $NewReceipt
+            if ($LASTEXITCODE -ne 0) { throw $Failure }
+            $ErrorActionPreference = "Stop"
+            [void](Assert-NoReparseChain $ReceiptPath)
+            Save-InstallFile $ReceiptPath
+            [IO.File]::Copy($NewReceipt, $ReceiptPath, $true)
+            Write-Host "  OK Exact locked Python dependencies installed in $VenvDir" -ForegroundColor Green
+        } elseif ($NoDeps) {
+            Write-Host "i  Skipping Python dependencies (-NoDeps)." -ForegroundColor Yellow
+        } else {
+            Write-Host "i  Skipping Python dependencies - $HostLabel host runtime may not execute Python skills directly." -ForegroundColor Yellow
+            Write-Host "   Python helpers require the packaged exact-hash lock on a supported CPython wheel target."
+        }
+
+        # Keep prior ownership, including a managed runtime during -NoDeps.
         $ManifestFiles = [System.Collections.Generic.HashSet[string]]::new($StringComparer)
         [void]$ManifestFiles.UnionWith($PriorFiles)
         [void]$ManifestFiles.UnionWith($PlannedFiles)
@@ -621,55 +726,18 @@ function Main {
             directories = @($ManifestDirectories | Sort-Object)
             recursive_directories = @($ManifestRecursiveDirs | Sort-Object)
         }
-        $ManifestTemp = Join-Path $SkillBase (".claude-ads-manifest-" + [IO.Path]::GetRandomFileName())
+        $ManifestTemp = Join-Path $TransactionDir "manifest.json"
         $Manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $ManifestTemp -Encoding UTF8
+        Save-InstallFile $ManifestPath
         Move-Item -LiteralPath $ManifestTemp -Destination $ManifestPath -Force
         Assert-CurrentUserOwnedFile $ManifestPath
+        # Publish by renaming the transaction out of the active path.
+        $CleanupPath = Join-Path $SkillBase (".claude-ads-install-cleanup." + [IO.Path]::GetRandomFileName())
+        New-Item -ItemType Directory -Path $CleanupPath -ErrorAction Stop | Out-Null
+        $CleanupDir = $CleanupPath
+        [IO.Directory]::Move($TransactionDir, (Join-Path $CleanupDir 'committed'))
+        $TransactionDir = $null
         Write-Host "OK Ownership manifest: $ManifestPath" -ForegroundColor Green
-
-        Write-Host ""
-        if ($AllowPip -and -not $NoDeps) {
-            Remove-Item -LiteralPath $ReceiptPath -Force -ErrorAction SilentlyContinue
-            Write-Host "Installing exact hashed Python dependencies into a managed virtual environment..."
-            $ErrorActionPreference = "Continue"
-            if ($ManagedPython) {
-                Assert-SafeRecursiveTree $VenvDir
-                & $ManagedPython.Source -m venv $VenvDir
-                if ($LASTEXITCODE -eq 0) {
-                    & "$VenvDir\Scripts\python.exe" -m pip install -q --ignore-installed --report "$VenvDir\install-report.json" --require-hashes --only-binary=:all: -r "$SkillDirResolved\requirements.lock"
-                }
-                if ($LASTEXITCODE -eq 0) {
-                    $SitePackages = & "$VenvDir\Scripts\python.exe" -c "import sysconfig; print(sysconfig.get_paths()['purelib'])"
-                    $ScriptsDir | Set-Content -Path (Join-Path $SitePackages "claude-ads-core.pth") -Encoding UTF8
-                    & "$VenvDir\Scripts\python.exe" -m pip check
-                }
-                if ($LASTEXITCODE -eq 0) {
-                    & "$VenvDir\Scripts\python.exe" "$ScriptsDir\write_install_receipt.py" --inventory "$SourceDir\control-plane\manifests\dependency-inventory.json" --lock "$SkillDirResolved\requirements.lock" --evidence "$SourceDir\control-plane\dependency-evidence\$DependencyTargetId.json" --pip-report "$VenvDir\install-report.json" --target-id $DependencyTargetId --output "$SkillDirResolved\managed-runtime-receipt.json"
-                }
-            }
-            if ($ManagedPython -and $LASTEXITCODE -eq 0) {
-                Write-Host "  OK Exact locked Python dependencies installed in $VenvDir" -ForegroundColor Green
-            } else {
-                $CleanupRefused = $null
-                try {
-                    Assert-SafeRecursiveTree $VenvDir
-                    Remove-Item -LiteralPath $VenvDir -Recurse -Force -ErrorAction SilentlyContinue
-                } catch {
-                    $CleanupRefused = $_.Exception.Message
-                }
-                Remove-Item -LiteralPath $ReceiptPath -Force -ErrorAction SilentlyContinue
-                if ($CleanupRefused) {
-                    throw "Exact hashed dependency installation failed; unsafe managed environment cleanup was refused: $CleanupRefused"
-                }
-                throw "Exact hashed dependency installation failed; no moving-range fallback was attempted."
-            }
-            $ErrorActionPreference = "Stop"
-        } elseif ($NoDeps) {
-            Write-Host "i  Skipping Python dependencies (-NoDeps)." -ForegroundColor Yellow
-        } else {
-            Write-Host "i  Skipping Python dependencies - $HostLabel host runtime may not execute Python skills directly." -ForegroundColor Yellow
-            Write-Host "   Python helpers require the packaged exact-hash lock on a supported CPython wheel target."
-        }
 
         Write-Host ""
         Write-Host "i  Image generation requires an explicitly configured eligible provider/model"
@@ -701,6 +769,63 @@ function Main {
         Write-Host "To uninstall: .\uninstall.ps1 -Target $Target"
     }
     finally {
+        $Retired = if ($CleanupDir) { Join-Path $CleanupDir 'committed' }
+        if ($Retired -and [IO.Directory]::Exists($Retired)) {
+            try {
+                Assert-SafeRecursiveTree $Retired
+                foreach ($Entry in (Get-ChildItem -LiteralPath $Retired -Force)) {
+                    if ($Entry.Name -ne 'undo.jsonl') {
+                        Remove-Item -LiteralPath $Entry.FullName -Recurse -Force -ErrorAction Stop
+                    }
+                }
+                [IO.File]::Delete((Join-Path $Retired 'undo.jsonl'))
+                [IO.Directory]::Delete($Retired)
+                [IO.Directory]::Delete($CleanupDir)
+            } catch {
+                Write-Warning "Deferred installation backup cleanup: ${CleanupDir}. $($_.Exception.Message)" -WarningAction Continue
+            }
+        } elseif ($TransactionDir) {
+            $Restored = $true
+            if ($Undo.Count -gt 0) {
+                for ($Index = $Undo.Count - 1; $Index -ge 0; $Index--) {
+                    $Entry = $Undo[$Index]
+                    $Destination = $Entry.destination
+                    try {
+                        [void](Assert-NoReparseChain $Destination)
+                        if ($Entry.kind -eq 'F') {
+                            if ($Entry.backup) {
+                                [IO.File]::Copy((Join-Path $TransactionDir $Entry.backup), $Destination, $true)
+                            } else {
+                                [IO.File]::Delete($Destination)
+                            }
+                        } elseif ($Entry.kind -eq 'R') {
+                            $Backup = Join-Path $TransactionDir 'venv'
+                            if (-not $Entry.backup -or [IO.Directory]::Exists($Backup)) {
+                                Assert-SafeRecursiveTree $Destination
+                                if ([IO.Directory]::Exists($Destination)) {
+                                    Remove-Item -LiteralPath $Destination -Recurse -Force -ErrorAction Stop
+                                }
+                                if ($Entry.backup) { [IO.Directory]::Move($Backup, $Destination) }
+                            }
+                        } elseif ([IO.Directory]::Exists($Destination) -and
+                            -not (Get-ChildItem -LiteralPath $Destination -Force | Select-Object -First 1)) {
+                            [IO.Directory]::Delete($Destination)
+                        }
+                    } catch {
+                        $Restored = $false
+                        Write-Warning "Could not restore ${Destination}: $($_.Exception.Message)"
+                    }
+                }
+            }
+            if ($Restored) {
+                Remove-Item -LiteralPath $TransactionDir -Recurse -Force -ErrorAction Stop
+            } else {
+                Write-Warning "Keep the backups and undo journal in $TransactionDir for recovery."
+            }
+            if ($CleanupDir) {
+                Remove-Item -LiteralPath $CleanupDir -ErrorAction SilentlyContinue
+            }
+        }
         # Cleanup temp directory
         if ($TempDir -and (Test-Path $TempDir)) {
             Remove-Item -Path $TempDir -Recurse -Force -ErrorAction SilentlyContinue

@@ -25,9 +25,12 @@ Dependencies are installed from their publishers and retain their own licenses:
 
 - Requests: Apache-2.0.
 - urllib3: MIT.
+- Brotli: MIT.
+- Certifi: MPL-2.0.
 - Playwright for Python: Apache-2.0.
 - Cryptography: Apache-2.0 or BSD-3-Clause.
-- Pillow: MIT-CMU.
+- Pillow 13.0.0: MIT-CMU. The selected wheels retain the notices for bundled
+  libraries in `pillow-13.0.0.dist-info/licenses/LICENSE`.
 - ReportLab and WeasyPrint code: BSD-3-Clause. ReportLab wheels also include
   DarkGarden under GPL-2.0-or-later with a document-embedding exception and
   Bitstream Vera font terms.

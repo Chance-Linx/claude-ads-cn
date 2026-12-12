@@ -2,25 +2,25 @@
   "components": [
     {
       "artifact": {
-        "filename": "brotli-1.2.0-cp312-cp312-win_amd64.whl",
-        "sha256": "b35c13ce241abdd44cb8ca70683f20c0c079728a36a996297adb5334adfc1c44",
-        "url": "https://files.pythonhosted.org/packages/1c/4e/bc1dcac9498859d5e353c9b153627a3752868a9d5f05ce8dedd81a2354ab/brotli-1.2.0-cp312-cp312-win_amd64.whl"
+        "filename": "brotli-1.2.1-cp312-cp312-win_amd64.whl",
+        "sha256": "f5342b8256476554b4045db8b7bf4dc4044d0405485f220f0cd80764bc0d7faf",
+        "url": "https://files.pythonhosted.org/packages/3e/82/b7f6c56393f2224ff4108cf1cc255921be1c0ae5962163edbe367c8a55bc/brotli-1.2.1-cp312-cp312-win_amd64.whl"
       },
       "direct": false,
       "name": "brotli",
-      "purl": "pkg:pypi/brotli@1.2.0",
-      "version": "1.2.0"
+      "purl": "pkg:pypi/brotli@1.2.1",
+      "version": "1.2.1"
     },
     {
       "artifact": {
-        "filename": "certifi-2026.6.17-py3-none-any.whl",
-        "sha256": "2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db",
-        "url": "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl"
+        "filename": "certifi-2026.10.19-py3-none-any.whl",
+        "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+        "url": "https://files.pythonhosted.org/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl"
       },
       "direct": false,
       "name": "certifi",
-      "purl": "pkg:pypi/certifi@2026.6.17",
-      "version": "2026.6.17"
+      "purl": "pkg:pypi/certifi@2026.10.19",
+      "version": "2026.10.19"
     },
     {
       "artifact": {
@@ -167,14 +167,14 @@
     },
     {
       "artifact": {
-        "filename": "pillow-12.2.0-cp312-cp312-win_amd64.whl",
-        "sha256": "7f84204dee22a783350679a0333981df803dac21a0190d706a50475e361c93f5",
-        "url": "https://files.pythonhosted.org/packages/5d/7b/25a221d2c761c6a8ae21bfa3874988ff2583e19cf8a27bf2fee358df7942/pillow-12.2.0-cp312-cp312-win_amd64.whl"
+        "filename": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+        "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+        "url": "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl"
       },
       "direct": true,
       "name": "pillow",
-      "purl": "pkg:pypi/pillow@12.2.0",
-      "version": "12.2.0"
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "version": "13.0.0"
     },
     {
       "artifact": {
@@ -321,25 +321,25 @@
     },
     {
       "artifact": {
-        "filename": "urllib3-2.7.0-py3-none-any.whl",
-        "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
-        "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl"
+        "filename": "urllib3-2.8.0-py3-none-any.whl",
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+        "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
       },
       "direct": true,
       "name": "urllib3",
-      "purl": "pkg:pypi/urllib3@2.7.0",
-      "version": "2.7.0"
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "version": "2.8.0"
     },
     {
       "artifact": {
-        "filename": "weasyprint-69.0-py3-none-any.whl",
-        "sha256": "475951cfd917014de6d4d005caff48c6aa867e7e42b80cd5b16a0484a1609ee6",
-        "url": "https://files.pythonhosted.org/packages/93/cb/208525c6bd5033d7b2589b55e07bec23d9c61bb00703cbaf20ef52c3811f/weasyprint-69.0-py3-none-any.whl"
+        "filename": "weasyprint-70.0-py3-none-any.whl",
+        "sha256": "5043e55e38d2a2af2b2b871e869697b1f65dad5f8b4a3677961d04ceacf9c5fe",
+        "url": "https://files.pythonhosted.org/packages/22/8b/0c53c869f29d3273536b896dd17f092549e34e35ffba4c7a60a6de1cb1c2/weasyprint-70.0-py3-none-any.whl"
       },
       "direct": true,
       "name": "weasyprint",
-      "purl": "pkg:pypi/weasyprint@69.0",
-      "version": "69.0"
+      "purl": "pkg:pypi/weasyprint@70.0",
+      "version": "70.0"
     },
     {
       "artifact": {
@@ -374,25 +374,27 @@
   },
   "evidence_class": "cross-target-pip-resolution-requiring-native-ci-confirmation",
   "evidence_id": "runtime-windows-cp312",
-  "normalization_notes": [],
+  "normalization_notes": [
+    "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
+  ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-07-11T00:00:00Z",
+  "resolved_at": "2026-12-11T11:40:50Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1783728000,
+  "source_date_epoch": 1796989250,
   "source_environment": {
     "implementation_name": "cpython",
-    "implementation_version": "3.14.4",
+    "implementation_version": "3.11.15",
     "os_name": "posix",
-    "platform_machine": "x86_64",
+    "platform_machine": "arm64",
     "platform_python_implementation": "CPython",
-    "platform_release": "6.19.14-101.fc44.x86_64",
-    "platform_system": "Linux",
-    "platform_version": "#1 SMP PREEMPT_DYNAMIC Fri May  8 18:24:24 UTC 2026",
-    "python_full_version": "3.14.4",
-    "python_version": "3.14",
-    "sys_platform": "linux"
+    "platform_release": "27.2.0",
+    "platform_system": "Darwin",
+    "platform_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+    "python_full_version": "3.11.15",
+    "python_version": "3.11",
+    "sys_platform": "darwin"
   },
-  "source_pip_version": "26.0.1",
-  "source_report_sha256": "5a2059fd79482fc3d95e0cb2b2d30852d68651aa18268966820a7117b178e388"
+  "source_pip_version": "26.1.2",
+  "source_report_sha256": "d7a82641c048c3d64ca3fac9e6db15413268b3490cb8ae8da29a6c4afb4f328f"
 }
