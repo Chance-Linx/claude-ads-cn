@@ -2526,7 +2526,7 @@
     {
       "name": "pyyaml",
       "profile": "development",
-      "requirement": "pyyaml>=6.0,<7.0",
+      "requirement": "pyyaml>=6.0.3,<7.0",
       "source": "requirements-dev.txt"
     },
     {
@@ -2572,7 +2572,7 @@
     },
     {
       "path": "requirements-dev.txt",
-      "sha256": "701f09e92b13eff802e1b83dc2a3a0017b8838911452be94585bbda99262a716"
+      "sha256": "eb693ebee772d4671863f1eec2c594160541a3020bba2e275f1c110d9e9afca1"
     },
     {
       "path": "requirements.lock",
