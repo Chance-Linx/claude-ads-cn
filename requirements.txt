@@ -14,7 +14,7 @@ Pillow>=13.0.0,<14.0.0            # Image validation; security fixes in 13.0.0
 # PDF report generation (canonical JSON renderer plus retained legacy helper)
 weasyprint>=70.0,<71.0            # Canonical PDF renderer; PYSEC-2026-3940 and PYSEC-2026-4311
 reportlab>=4.0,<5.0.0             # PDF layout and rendering
-matplotlib>=3.8.0,<4.0.0          # Health score gauge and platform bar charts
+matplotlib>=3.11.1,<4.0.0          # Health score gauge and platform bar charts
 
 # Image generation has no preferred/default provider or model. Operators must
 # explicitly configure an eligible provider capability outside this base lock.
