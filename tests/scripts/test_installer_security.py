@@ -41,7 +41,7 @@ def _fake_python(tmp_path: Path, target: str, fail_venv: bool = False) -> Path:
     directory.mkdir()
     script = directory / "python3"
     if target.count("|") == 3:
-        target += "|glibc|2.17|supported" if "|linux|" in target else "|none|11.0|supported"
+        target += "|glibc|2.27|supported" if "|linux|" in target else "|none|11.0|supported"
     script.write_text(
         "#!/bin/sh\n"
         f"if [ \"$1\" = \"-c\" ]; then printf '%s\\n' '{target}'; exit 0; fi\n"
@@ -265,6 +265,27 @@ def test_unsupported_python_fails_before_any_destination_mutation(tmp_path):
 
 
 @BASH_INSTALLER_ONLY
+def test_linux_below_glibc_floor_fails_before_any_destination_mutation(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+    (tmp_path / "sitecustomize.py").write_text(
+        "import platform\n"
+        "platform.system = lambda: 'Linux'\n"
+        "platform.machine = lambda: 'x86_64'\n"
+        "platform.libc_ver = lambda: ('glibc', '2.26')\n",
+        encoding="utf-8",
+    )
+    skills, agents = tmp_path / "skills", tmp_path / "agents"
+    result = _run(
+        "install.sh", "--target=claude", "--source=local",
+        f"--skill-dir={skills}", f"--agent-dir={agents}",
+    )
+    assert result.returncode != 0
+    assert "glibc 2.27 or later (detected 2.26)" in result.stderr
+    assert not skills.exists()
+    assert not agents.exists()
+
+
+@BASH_INSTALLER_ONLY
 def test_musl_linux_fails_before_any_destination_mutation(tmp_path):
     skills, agents = tmp_path / "skills", tmp_path / "agents"
     fake_bin = _fake_python(tmp_path, "cpython|3.12|linux|x86_64|musl|1.2.5|unsupported")
@@ -279,7 +300,7 @@ def test_musl_linux_fails_before_any_destination_mutation(tmp_path):
 
 
 @BASH_INSTALLER_ONLY
-def test_dependency_failure_leaves_complete_ownership_manifest_for_uninstall(tmp_path):
+def test_bash_installer_refuses_unowned_receipt(tmp_path):
     skills, agents = tmp_path / "skills", tmp_path / "agents"
     stale_receipt = skills / "ads" / "managed-runtime-receipt.json"
     stale_receipt.parent.mkdir(parents=True)
@@ -290,12 +311,75 @@ def test_dependency_failure_leaves_complete_ownership_manifest_for_uninstall(tmp
         cwd=ROOT, env={**os.environ, "PATH": f"{fake_bin}:{os.environ['PATH']}"}, capture_output=True, text=True, check=False,
     )
     assert result.returncode != 0
-    assert (skills / ".claude-ads-claude.manifest").is_file()
-    assert (skills / "ads" / "requirements.lock").is_file()
-    assert not stale_receipt.exists()
-    uninstall = _run("uninstall.sh", "--target=claude", f"--skill-dir={skills}", f"--agent-dir={agents}")
-    assert uninstall.returncode == 0, uninstall.stdout + uninstall.stderr
+    assert "Refusing to overwrite unowned receipt" in result.stderr
+    assert stale_receipt.read_text(encoding="utf-8") == '{"stale": true}\n'
+    assert not (skills / ".claude-ads-claude.manifest").exists()
     assert not (skills / "ads" / "requirements.lock").exists()
+
+
+@BASH_INSTALLER_ONLY
+def test_bash_installer_refuses_unowned_venv(tmp_path, monkeypatch):
+    skills, agents = tmp_path / "skills", tmp_path / "agents"
+    venv = skills / "ads" / ".venv"
+    venv.mkdir(parents=True)
+    marker = venv / "user.txt"
+    marker.write_text("keep", encoding="utf-8")
+    fake_bin = _fake_python(tmp_path, "cpython|3.12|linux|x86_64", fail_venv=True)
+    monkeypatch.setenv("PATH", f"{fake_bin}:{os.environ['PATH']}")
+    result = _run(
+        "install.sh", "--source=local", f"--skill-dir={skills}", f"--agent-dir={agents}",
+    )
+    assert result.returncode != 0
+    assert "Refusing to replace unowned managed environment" in result.stderr
+    assert marker.read_text(encoding="utf-8") == "keep"
+    assert not (skills / "ads" / "SKILL.md").exists()
+
+
+@BASH_INSTALLER_ONLY
+def test_bash_failed_commit_rename_restores_prior_install(tmp_path, monkeypatch):
+    skills, agents = _install(tmp_path)
+    manifest = skills / ".claude-ads-claude.manifest"
+    main_skill = skills / "ads" / "SKILL.md"
+    main_skill.write_text("prior owned contents", encoding="utf-8")
+    prior_manifest = manifest.read_bytes()
+    fake_bin = tmp_path / "fake-mv"
+    fake_bin.mkdir()
+    move = fake_bin / "mv"
+    move.write_text(
+        '#!/bin/sh\nfor arg do destination="$arg"; done\n'
+        'case "$destination" in */.claude-ads-install-cleanup.*/committed)\n'
+        '  echo "controlled commit rename failure" >&2; exit 73 ;;\nesac\n'
+        'exec /bin/mv "$@"\n',
+        encoding="utf-8",
+    )
+    move.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake_bin}:{os.environ['PATH']}")
+    result = _run(
+        "install.sh", "--source=local", "--no-deps",
+        f"--skill-dir={skills}", f"--agent-dir={agents}",
+    )
+    assert result.returncode == 73
+    assert "controlled commit rename failure" in result.stderr
+    assert manifest.read_bytes() == prior_manifest
+    assert main_skill.read_text(encoding="utf-8") == "prior owned contents"
+    assert not (skills / ".claude-ads-install-transaction").exists()
+    assert not list(skills.glob(".claude-ads-install-cleanup.*"))
+
+
+@BASH_INSTALLER_ONLY
+def test_bash_preserves_interrupted_install_for_recovery(tmp_path):
+    skills, agents = _install(tmp_path)
+    transaction = skills / ".claude-ads-install-transaction"
+    transaction.mkdir()
+    backup = transaction / "undo"
+    backup.write_text("retained recovery state\n", encoding="utf-8")
+    roots = (f"--skill-dir={skills}", f"--agent-dir={agents}")
+    for script, options in (("install.sh", ("--source=local", "--no-deps")), ("uninstall.sh", ())):
+        result = _run(script, *roots, *options)
+        assert result.returncode != 0
+        assert "active or needs recovery" in result.stderr
+        assert backup.read_text(encoding="utf-8") == "retained recovery state\n"
+        assert (skills / "ads" / "SKILL.md").is_file()
 
 
 @BASH_INSTALLER_ONLY
@@ -477,6 +561,23 @@ def test_powershell_installer_rejects_overlapping_roots_before_mutation(tmp_path
     assert install.returncode != 0
     assert "Skill and agent install roots must not overlap" in install.stdout + install.stderr
     assert not skills.exists()
+
+
+@POWERSHELL_ONLY
+def test_powershell_preserves_interrupted_install_for_recovery(tmp_path):
+    skills, agents = tmp_path / "skills", tmp_path / "agents"
+    result = _powershell_install(skills, agents)
+    assert result.returncode == 0, result.stdout + result.stderr
+    transaction = skills / ".claude-ads-install-transaction"
+    transaction.mkdir()
+    backup = transaction / "undo.jsonl"
+    backup.write_text("retained recovery state\n", encoding="utf-8")
+    for operation in (_powershell_install, _powershell_uninstall):
+        result = operation(skills, agents)
+        assert result.returncode != 0
+        assert "active or needs recovery" in result.stdout + result.stderr
+        assert backup.read_text(encoding="utf-8") == "retained recovery state\n"
+        assert (skills / "ads" / "SKILL.md").is_file()
 
 
 @POWERSHELL_ONLY

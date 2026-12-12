@@ -240,9 +240,76 @@ main() {
     local SKILL_DIR="${SKILL_BASE}/ads"
     local MANIFEST_PATH="${SKILL_BASE}/.claude-ads-${TARGET}.manifest"
     local SOURCE_DIR=""
-    local TEMP_DIR=""
-    local MANIFEST_TMP=""
-    trap 'rm -rf "${TEMP_DIR:-}" "${MANIFEST_TMP:-}"' EXIT
+    TEMP_DIR=""
+    MANIFEST_TMP=""
+    TRANSACTION=""
+    CLEANUP_DIR=""
+    local BACKUP_NUMBER=0
+    finish_install() {
+        local status=$? kind destination backup restored=1 retired entry
+        trap - EXIT
+        retired="${CLEANUP_DIR}/committed"
+        if [ -n "$CLEANUP_DIR" ] && { [ -e "$retired" ] || [ -L "$retired" ]; }; then
+            # Renaming the transaction committed the install and released its
+            # lock. Keep the journal if any retired payload cannot be removed.
+            set --
+            if [ ! -L "$CLEANUP_DIR" ] && [ ! -L "$retired" ] && [ -d "$retired" ]; then
+                for entry in "$retired"/* "$retired"/.[!.]* "$retired"/..?*; do
+                    [ "$entry" != "$retired/undo" ] || continue
+                    [ -e "$entry" ] || [ -L "$entry" ] || continue
+                    set -- "$@" "$entry"
+                done
+                if { [ "$#" -eq 0 ] || rm -rf -- "$@"; } &&
+                    rm -f -- "$retired/undo" && rmdir -- "$retired" "$CLEANUP_DIR"; then
+                    CLEANUP_DIR=""
+                fi
+            fi
+            if [ -n "$CLEANUP_DIR" ]; then
+                echo "⚠ Deferred installation backup cleanup: $CLEANUP_DIR" >&2
+            fi
+        elif [ -n "$TRANSACTION" ]; then
+            # Replay in reverse so newly created directories are empty again.
+            # Keep backups and the journal if any restore itself fails.
+            if [ -f "$TRANSACTION/undo" ]; then
+                while IFS=$'\t' read -r kind destination backup; do
+                    if [ -L "$destination" ] || ! assert_owned_destination "$(canonical_destination "$destination")"; then
+                        restored=0
+                        continue
+                    fi
+                    case "$kind" in
+                        F)
+                            if [ -n "$backup" ]; then
+                                cp -p -- "$TRANSACTION/$backup" "$destination" || restored=0
+                            else
+                                rm -f -- "$destination" || restored=0
+                            fi ;;
+                        R)
+                            if [ -z "$backup" ] || [ -d "$TRANSACTION/$backup" ]; then
+                                rm -rf -- "$destination" || { restored=0; continue; }
+                                if [ -n "$backup" ]; then
+                                    mv -- "$TRANSACTION/$backup" "$destination" || restored=0
+                                fi
+                            fi ;;
+                        D) rmdir -- "$destination" 2>/dev/null || true ;;
+                    esac
+                done < <(awk '{ entries[NR]=$0 } END { for (i=NR; i>0; i--) print entries[i] }' "$TRANSACTION/undo")
+            fi
+            if [ "$restored" = "1" ]; then
+                rm -rf -- "$TRANSACTION" || status=1
+            else
+                echo "✗ Restore failed. Keep the backups and undo journal in $TRANSACTION for recovery." >&2
+                status=1
+            fi
+            if [ -n "$CLEANUP_DIR" ]; then
+                rmdir -- "$CLEANUP_DIR" 2>/dev/null || true
+            fi
+        fi
+        rm -rf "${TEMP_DIR:-}" "${MANIFEST_TMP:-}" || status=1
+        exit "$status"
+    }
+    trap finish_install EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
 
     case "$SOURCE_MODE" in
         auto)
@@ -290,7 +357,7 @@ system=platform.system().lower(); machine=platform.machine().lower(); libc_name,
 def pair(value):
     try: return tuple(int(part) for part in value.split(".")[:2])
     except ValueError: return (0,0)
-boundary_ok=(system=="linux" and libc_name=="glibc" and pair(libc_version)>=(2,17)) or (system=="darwin" and pair(mac_version)>=(11,0))
+boundary_ok=(system=="linux" and libc_name=="glibc" and pair(libc_version)>=(2,27)) or (system=="darwin" and pair(mac_version)>=(11,0))
 print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version_info.minor}", system, machine, libc_name or "none", libc_version or mac_version or "none", "supported" if boundary_ok else "unsupported")))')
         case "$PYTHON_TARGET" in
             cpython\|3.11\|linux\|x86_64\|glibc\|*\|supported) DEPENDENCY_TARGET_ID="runtime-linux-cp311" ;;
@@ -299,7 +366,11 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
             cpython\|3.12\|darwin\|x86_64\|*\|*\|supported) DEPENDENCY_TARGET_ID="runtime-macos-x86-cp312" ;;
             cpython\|3.11\|darwin\|arm64\|*\|*\|supported) DEPENDENCY_TARGET_ID="runtime-macos-arm-cp311" ;;
             cpython\|3.12\|darwin\|arm64\|*\|*\|supported) DEPENDENCY_TARGET_ID="runtime-macos-arm-cp312" ;;
-            *\|linux\|*\|musl\|*\|unsupported) echo "✗ Managed dependencies require glibc >=2.17; musl Linux is unsupported. Re-run with --no-deps." >&2; return 1 ;;
+            *\|linux\|*\|glibc\|*\|unsupported)
+                libc_version=${PYTHON_TARGET%|unsupported}
+                echo "✗ Managed dependencies on Linux require glibc 2.27 or later (detected ${libc_version##*|}). Upgrade the Linux environment or re-run with --no-deps for a skill-only install." >&2
+                return 1 ;;
+            *\|linux\|*\|musl\|*\|unsupported) echo "✗ Managed dependencies require glibc 2.27 or later; musl Linux is unsupported. Re-run with --no-deps." >&2; return 1 ;;
             *) echo "✗ No verified dependency lock target for ${PYTHON_TARGET}. Re-run with --no-deps; moving-range fallback is disabled." >&2; return 1 ;;
         esac
     fi
@@ -325,7 +396,22 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
     mkdir -p "${SKILL_BASE}" "${AGENT_DIR}"
     SKILL_BASE_CANON=$(CDPATH= cd -- "$SKILL_BASE" && pwd -P)
     AGENT_DIR_CANON=$(CDPATH= cd -- "$AGENT_DIR" && pwd -P)
-    MANIFEST_TMP=$(mktemp "${SKILL_BASE}/.claude-ads-manifest.XXXXXX")
+    case "$SKILL_BASE_CANON/" in "$AGENT_DIR_CANON/"*) echo "✗ Skill and agent roots must not overlap." >&2; return 1 ;; esac
+    case "$AGENT_DIR_CANON/" in "$SKILL_BASE_CANON/"*) echo "✗ Skill and agent roots must not overlap." >&2; return 1 ;; esac
+    MANIFEST_PATH="${SKILL_BASE_CANON}/.claude-ads-${TARGET}.manifest"
+    if [ -L "$MANIFEST_PATH" ] || { [ -e "$MANIFEST_PATH" ] &&
+        { [ ! -f "$MANIFEST_PATH" ] || [ ! -O "$MANIFEST_PATH" ] ||
+            ! awk -F '\t' -v target="$TARGET" 'NR == 1 { v=($0 == "V\t1") } NR == 2 { t=($0 == "T\t" target) } END { exit !(v && t) }' "$MANIFEST_PATH"; }; }; then
+        echo "✗ Invalid ownership manifest: $MANIFEST_PATH" >&2
+        return 1
+    fi
+    transaction_path="${SKILL_BASE_CANON}/.claude-ads-install-transaction"
+    if ! (umask 077; mkdir -- "$transaction_path"); then
+        echo "✗ An installation is active or needs recovery. Inspect $transaction_path." >&2
+        return 1
+    fi
+    TRANSACTION="$transaction_path"
+    MANIFEST_TMP=$(mktemp "$TRANSACTION/manifest.XXXXXX")
     printf 'V\t1\nT\t%s\n' "$TARGET" > "$MANIFEST_TMP"
 
     record_file() { printf 'F\t%s\n' "$1" >> "$MANIFEST_TMP"; }
@@ -345,19 +431,34 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
         esac
     }
     ensure_owned_dir() {
-        local directory="$1" canonical
+        local directory="$1" canonical parent
         [ ! -L "$directory" ] || { echo "✗ Refusing symlinked install directory: ${directory}" >&2; return 1; }
-        mkdir -p "$(dirname -- "$directory")"
+        parent=$(dirname -- "$directory")
+        if [ ! -d "$parent" ]; then
+            ensure_owned_dir "$parent" >/dev/null || return 1
+        fi
         canonical=$(canonical_destination "$directory") || return 1
         assert_owned_destination "$canonical" || return 1
-        mkdir -p "$canonical"
+        if [ ! -d "$canonical" ]; then
+            mkdir -- "$canonical" || return 1
+            printf 'D\t%s\n' "$canonical" >> "$TRANSACTION/undo" || return 1
+        fi
         CDPATH= cd -- "$canonical" && pwd -P
     }
-    previously_owned_file() {
-        local destination="$1"
+    previously_owned() {
+        local kind="$1" destination="$2"
         [ -f "$MANIFEST_PATH" ] || return 1
-        awk -F '\t' -v destination="$destination" \
-            '$1 == "F" && $2 == destination { found=1 } END { exit !found }' "$MANIFEST_PATH"
+        awk -F '\t' -v kind="$kind" -v destination="$destination" \
+            '$1 == kind && $2 == destination { found=1 } END { exit !found }' "$MANIFEST_PATH"
+    }
+    save_file() {
+        local path="$1" backup=""
+        if [ -e "$path" ]; then
+            BACKUP_NUMBER=$((BACKUP_NUMBER + 1))
+            backup="file-$BACKUP_NUMBER"
+            cp -p -- "$path" "$TRANSACTION/$backup"
+        fi
+        printf 'F\t%s\t%s\n' "$path" "$backup" >> "$TRANSACTION/undo"
     }
     install_file() {
         local source="$1" destination="$2" canonical
@@ -365,15 +466,49 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
         ensure_owned_dir "$(dirname -- "$destination")" >/dev/null
         canonical=$(canonical_destination "$destination") || return 1
         assert_owned_destination "$canonical" || return 1
-        if [ -e "$canonical" ] && ! previously_owned_file "$canonical"; then
+        if [ -e "$canonical" ] && { [ ! -f "$canonical" ] || ! previously_owned F "$canonical"; }; then
             echo "✗ Refusing to overwrite unowned file: ${canonical}" >&2
             return 1
         fi
-        cp "$source" "$canonical"
+        save_file "$canonical"
+        cp -- "$source" "$canonical"
         record_file "$canonical"
     }
 
     SKILL_DIR=$(ensure_owned_dir "$SKILL_DIR")
+    VENV_DIR="${SKILL_DIR}/.venv"
+    RECEIPT_PATH="${SKILL_DIR}/managed-runtime-receipt.json"
+    PRESERVE_RUNTIME=0
+    if [ "$ALLOW_PIP" = "1" ] && [ "$INSTALL_DEPS" = "1" ]; then
+        if [ -L "$VENV_DIR" ] || { [ -e "$VENV_DIR" ] && { [ ! -d "$VENV_DIR" ] || ! previously_owned R "$VENV_DIR"; }; }; then
+            echo "✗ Refusing to replace unowned managed environment: $VENV_DIR" >&2
+            return 1
+        fi
+        if [ -L "$RECEIPT_PATH" ] || { [ -e "$RECEIPT_PATH" ] && { [ ! -f "$RECEIPT_PATH" ] || ! previously_owned F "$RECEIPT_PATH"; }; }; then
+            echo "✗ Refusing to overwrite unowned receipt: $RECEIPT_PATH" >&2
+            return 1
+        fi
+    elif previously_owned R "$VENV_DIR" && previously_owned F "$RECEIPT_PATH"; then
+        if [ -e "$VENV_DIR" ] || [ -L "$VENV_DIR" ] || [ -e "$RECEIPT_PATH" ] || [ -L "$RECEIPT_PATH" ]; then
+            if [ -L "$VENV_DIR" ] || [ ! -d "$VENV_DIR" ] || [ -L "$RECEIPT_PATH" ] || [ ! -f "$RECEIPT_PATH" ] ||
+                [ -L "$SKILL_DIR/requirements.lock" ] || [ ! -f "$SKILL_DIR/requirements.lock" ] ||
+                ! previously_owned F "$SKILL_DIR/requirements.lock"; then
+                echo "✗ Incomplete managed runtime. Run a dependency install to repair it before skipping dependencies." >&2
+                return 1
+            fi
+            PRESERVE_RUNTIME=1
+            if command -v sha256sum >/dev/null 2>&1; then
+                installed_digest=$(sha256sum < "$SKILL_DIR/requirements.lock")
+            else
+                installed_digest=$(shasum -a 256 < "$SKILL_DIR/requirements.lock")
+            fi
+            receipt_digest=$(sed -n 's/^  "requirements_lock_sha256": "\([0-9a-f]*\)",$/\1/p' "$RECEIPT_PATH")
+            if [ "${installed_digest%% *}" != "$receipt_digest" ]; then
+                echo "✗ Installed lock does not match the managed receipt. Run a dependency install before skipping dependencies." >&2
+                return 1
+            fi
+        fi
+    fi
     REFERENCES_DIR=$(ensure_owned_dir "${SKILL_DIR}/references")
 
     # Copy main skill + references
@@ -429,8 +564,15 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
             [ -f "$source_file" ] || continue
             install_file "$source_file" "${SCRIPTS_DIR}/$(basename -- "$source_file")"
         done
-        install_file "${SOURCE_DIR}/requirements.txt" "${SKILL_DIR}/requirements.txt"
-        install_file "${SOURCE_DIR}/requirements.lock" "${SKILL_DIR}/requirements.lock"
+        if [ "$PRESERVE_RUNTIME" = "1" ]; then
+            record_file "${SKILL_DIR}/requirements.lock"
+            if previously_owned F "${SKILL_DIR}/requirements.txt"; then
+                record_file "${SKILL_DIR}/requirements.txt"
+            fi
+        else
+            install_file "${SOURCE_DIR}/requirements.txt" "${SKILL_DIR}/requirements.txt"
+            install_file "${SOURCE_DIR}/requirements.lock" "${SKILL_DIR}/requirements.lock"
+        fi
         CORE_DIR=$(ensure_owned_dir "${SCRIPTS_DIR}/claude_ads_core")
         for source_file in "${SOURCE_DIR}/claude_ads_core/"*.py; do
             [ -f "$source_file" ] || continue
@@ -452,44 +594,30 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
         record_dir "${SCRIPTS_DIR}"
     fi
 
-    # Commit ownership before dependency installation. A later pip failure is
-    # therefore recoverable with uninstall and never leaves unowned files.
-    if [ "${ALLOW_PIP}" = "1" ] && [ "$INSTALL_DEPS" = "1" ]; then
-        VENV_DIR="${SKILL_DIR}/.venv"
-        printf 'R\t%s\n' "$VENV_DIR" >> "$MANIFEST_TMP"
-        record_file "${SKILL_DIR}/managed-runtime-receipt.json"
-    fi
-    record_dir "${SKILL_DIR}"
-    mv -f "$MANIFEST_TMP" "$MANIFEST_PATH"
-    MANIFEST_TMP=""
-    echo "✓ Ownership manifest: ${MANIFEST_PATH}"
-
     # Install Python dependencies — only for hosts that explicitly support
     # Python execution (claude, codex). Other targets skip the pip step.
     echo ""
     if [ "${ALLOW_PIP}" = "1" ] && [ "$INSTALL_DEPS" = "1" ]; then
-        RECEIPT_PATH="${SKILL_DIR}/managed-runtime-receipt.json"
-        if ! rm -f -- "$RECEIPT_PATH"; then
-            echo "✗ Could not invalidate the prior managed runtime receipt." >&2
-            return 1
+        # The old environment is only a backup. Both its restored interpreter
+        # and the new one execute at the original prefix, never in the backup.
+        if [ -d "$VENV_DIR" ]; then
+            printf 'R\t%s\tvenv\n' "$VENV_DIR" >> "$TRANSACTION/undo"
+            python3 -c 'import os, sys; os.rename(*sys.argv[1:])' "$VENV_DIR" "$TRANSACTION/venv"
+        else
+            printf 'R\t%s\n' "$VENV_DIR" >> "$TRANSACTION/undo"
         fi
         echo "→ Installing exact hashed Python dependencies into a managed virtual environment..."
-        if command -v python3 >/dev/null 2>&1; then
-            if python3 -m venv "${VENV_DIR}" \
-                && "${VENV_DIR}/bin/python" -m pip install -q --ignore-installed --report "${VENV_DIR}/install-report.json" --require-hashes --only-binary=:all: -r "${SKILL_DIR}/requirements.lock" \
+        if python3 -m venv "${VENV_DIR}" \
+                && "${VENV_DIR}/bin/python" -m pip install -q --report "${VENV_DIR}/install-report.json" --require-hashes --only-binary=:all: -r "${SKILL_DIR}/requirements.lock" \
                 && SITE_PACKAGES=$("${VENV_DIR}/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])') \
                 && printf '%s\n' "${SCRIPTS_DIR}" > "${SITE_PACKAGES}/claude-ads-core.pth" \
                 && "${VENV_DIR}/bin/python" -m pip check \
-                && "${VENV_DIR}/bin/python" "${SCRIPTS_DIR}/write_install_receipt.py" --inventory "${SOURCE_DIR}/control-plane/manifests/dependency-inventory.json" --lock "${SKILL_DIR}/requirements.lock" --evidence "${SOURCE_DIR}/control-plane/dependency-evidence/${DEPENDENCY_TARGET_ID}.json" --pip-report "${VENV_DIR}/install-report.json" --target-id "${DEPENDENCY_TARGET_ID}" --output "${SKILL_DIR}/managed-runtime-receipt.json"; then
-                echo "  ✓ Exact locked Python dependencies installed in ${VENV_DIR}"
-            else
-                rm -rf "$VENV_DIR"
-                rm -f -- "$RECEIPT_PATH"
-                echo "✗ Exact hashed dependency installation failed; no moving-range fallback was attempted." >&2
-                return 1
-            fi
+                && "${VENV_DIR}/bin/python" "${SCRIPTS_DIR}/write_install_receipt.py" --inventory "${SOURCE_DIR}/control-plane/manifests/dependency-inventory.json" --lock "${SKILL_DIR}/requirements.lock" --evidence "${SOURCE_DIR}/control-plane/dependency-evidence/${DEPENDENCY_TARGET_ID}.json" --pip-report "${VENV_DIR}/install-report.json" --target-id "${DEPENDENCY_TARGET_ID}" --output "$TRANSACTION/receipt.json"; then
+            install_file "$TRANSACTION/receipt.json" "$RECEIPT_PATH"
+            printf 'R\t%s\n' "$VENV_DIR" >> "$MANIFEST_TMP"
+            echo "  ✓ Exact locked Python dependencies installed in ${VENV_DIR}"
         else
-            echo "✗ python3 not found. Use --no-deps to install without Python helpers." >&2
+            echo "✗ Exact hashed dependency installation failed; no moving-range fallback was attempted." >&2
             return 1
         fi
     elif [ "$INSTALL_DEPS" = "0" ]; then
@@ -498,6 +626,20 @@ print("|".join((sys.implementation.name, f"{sys.version_info.major}.{sys.version
         echo "ℹ Skipping Python dependencies — ${HOST_LABEL} host runtime may not execute Python skills directly."
         echo "  Python helpers require the packaged exact-hash lock on a supported CPython wheel target."
     fi
+    if [ "$PRESERVE_RUNTIME" = "1" ]; then
+        record_file "$RECEIPT_PATH"
+        printf 'R\t%s\n' "$VENV_DIR" >> "$MANIFEST_TMP"
+    fi
+    record_dir "${SKILL_DIR}"
+    save_file "$MANIFEST_PATH"
+    mv -f -- "$MANIFEST_TMP" "$MANIFEST_PATH"
+    MANIFEST_TMP=""
+    # Publish by renaming into a private sibling directory on the same
+    # filesystem. If the rename fails, the active journal can still roll back.
+    CLEANUP_DIR=$(mktemp -d "${SKILL_BASE_CANON}/.claude-ads-install-cleanup.XXXXXX")
+    mv -- "$TRANSACTION" "$CLEANUP_DIR/committed"
+    TRANSACTION=""
+    echo "✓ Ownership manifest: ${MANIFEST_PATH}"
 
     echo ""
     echo "ℹ Image generation requires an explicitly configured eligible provider/model"
