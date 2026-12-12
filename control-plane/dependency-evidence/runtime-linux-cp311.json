@@ -134,14 +134,14 @@
     },
     {
       "artifact": {
-        "filename": "matplotlib-3.11.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-        "sha256": "630eee0e67d35cce2019a0e670719f4816e3b86aff0fa72729f6c69786fceb45",
-        "url": "https://files.pythonhosted.org/packages/53/f4/f0b4f9ba7ec14a7af8151f3ad71ecfe3561e6ba38cfab1db3681ba4ca112/matplotlib-3.11.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        "filename": "matplotlib-3.11.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "aee55e9041211bf84302ab55ec3965df18dd90ae19f8b58332a7feaf208bfe83",
+        "url": "https://files.pythonhosted.org/packages/f0/f0/9b4298911303f74e6d83e64a81d996c0616405ec95046fac7f17e4258b9e/matplotlib-3.11.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
       },
       "direct": true,
       "name": "matplotlib",
-      "purl": "pkg:pypi/matplotlib@3.11.0",
-      "version": "3.11.0"
+      "purl": "pkg:pypi/matplotlib@3.11.1",
+      "version": "3.11.1"
     },
     {
       "artifact": {
@@ -378,10 +378,10 @@
     "pip selected wheels for the supplied target tags and exact closure pins with --no-deps. The release verifier checks the target dependency graph separately."
   ],
   "platform_policy": "Exact lowest-common lock with target-selected PyPI wheels",
-  "resolved_at": "2026-12-11T11:40:50Z",
+  "resolved_at": "2026-12-11T12:36:08Z",
   "resolver": "pip / PyPI",
   "schema_version": "1.0.0",
-  "source_date_epoch": 1796989250,
+  "source_date_epoch": 1796992568,
   "source_environment": {
     "implementation_name": "cpython",
     "implementation_version": "3.11.15",
@@ -396,5 +396,5 @@
     "sys_platform": "darwin"
   },
   "source_pip_version": "26.1.2",
-  "source_report_sha256": "b88f8699e922e5c86d050cdd0f1d90a5fa03b3c3d6c855baa04592183e6e69f5"
+  "source_report_sha256": "2a44c9e95806653ae23bb82d0820fda99efbb388c42c2cf43acf14408c36f177"
 }
