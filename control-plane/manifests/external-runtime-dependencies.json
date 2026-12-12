@@ -6,7 +6,7 @@
     {"id": "playwright-python-intro", "url": "https://playwright.dev/python/docs/intro", "publisher": "Microsoft Playwright", "accessed_at": "2026-07-11"},
     {"id": "playwright-browsers", "url": "https://playwright.dev/python/docs/browsers", "publisher": "Microsoft Playwright", "accessed_at": "2026-07-11"},
     {"id": "playwright-ci", "url": "https://playwright.dev/python/docs/ci", "publisher": "Microsoft Playwright", "accessed_at": "2026-07-11"},
-    {"id": "weasyprint-69-install", "url": "https://doc.courtbouillon.org/weasyprint/v69.0/first_steps.html#installation", "publisher": "CourtBouillon", "accessed_at": "2026-07-11"},
+    {"id": "weasyprint-70-install", "url": "https://github.com/Kozea/WeasyPrint/blob/v70.0/docs/first_steps.rst#installation", "publisher": "CourtBouillon", "accessed_at": "2026-12-07"},
     {"id": "cyclonedx-1.5-json", "url": "https://cyclonedx.org/docs/1.5/json/", "publisher": "OWASP CycloneDX", "accessed_at": "2026-07-11"}
   ],
   "dependencies": [
@@ -33,8 +33,8 @@
       "included_in_python_lock": false,
       "included_in_python_sbom": false,
       "cross_platform_feature_attestation": "not-claimed",
-      "source_ids": ["weasyprint-69-install", "cyclonedx-1.5-json"],
-      "tested_surface": "A deterministic real-PDF integration smoke runs on the Ubuntu full-test job only.",
+      "source_ids": ["weasyprint-70-install", "cyclonedx-1.5-json"],
+      "tested_surface": "The Ubuntu full-test CI job runs a real-PDF integration smoke. Linux minimum-version checks exercise the same smoke with compatible Pango and other native libraries.",
       "release_requirement": "Validate Pango and other WeasyPrint native/system dependencies on the actual execution host before enabling PDF output."
     }
   ]
